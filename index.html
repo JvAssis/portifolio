@@ -383,6 +383,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: pointer;
   }
   .carousel-slide.placeholder {
     display: flex;
@@ -576,7 +577,7 @@
     .project-grid { grid-template-columns: 1fr; }
     .carousel-container { margin: 0 0.75rem 0.75rem; border-radius: 16px; }
     .carousel-track { gap: 0; }
-    .carousel-slide { flex: 0 0 100%; aspect-ratio: auto; height: 260px; border-radius: 10px; }
+    .carousel-slide { flex: 0 0 100%; aspect-ratio: 5 / 4; border-radius: 10px; }
     .carousel-btn { display: flex; }
     .carousel-dots { display: flex; }
     .contact-wrap { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
@@ -598,6 +599,52 @@
   @media (min-width: 769px) {
     .carousel-slide { height: 300px; aspect-ratio: auto; }
   }
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    object-fit: contain;
+  }
+  @media (max-width: 768px) {
+    .lightbox img { width: 150vw; max-width: none; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 0; }
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #E05050;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    line-height: 1;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.1); }
 </style>
 </head>
 <body>
@@ -967,6 +1014,24 @@ function initCarousel(container) {
 }
 
 document.querySelectorAll('.carousel-container').forEach(initCarousel);
+
+// Lightbox
+var lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.innerHTML = '<button class="lightbox-close">&times;</button><img alt="">';
+document.body.appendChild(lb);
+var lbImg = lb.querySelector('img');
+var lbClose = lb.querySelector('.lightbox-close');
+
+document.addEventListener('click', function(e) {
+  var t = e.target.closest('.carousel-slide img');
+  if (t) { lbImg.src = t.src; lb.classList.add('active'); }
+});
+
+function closeLightbox() { lb.classList.remove('active'); }
+lbClose.addEventListener('click', closeLightbox);
+lb.addEventListener('click', function(e) { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
 </script>
 </body>
 </html>
