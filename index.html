@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>João Vitor — Desenvolvimento Web</title>
+<title>João Vitor — Desenvolvimento Web (Dark)</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --sand: #F5F0E8;
-    --sand-dark: #E8E0D0;
-    --ink: #1A1814;
-    --ink-muted: #5C5650;
-    --ink-faint: #9C9590;
-    --accent: #C17F3E;
-    --accent-light: #F0E4CC;
-    --white: #FDFCF9;
-    --border: rgba(26,24,20,0.12);
+    --bg: #12100E;
+    --bg-card: #1A1815;
+    --bg-elevated: #221F1B;
+    --ink: #EDE9E2;
+    --ink-muted: #A0988E;
+    --ink-faint: #6B645C;
+    --accent: #D4955A;
+    --accent-dim: #8B6A40;
+    --accent-bg: rgba(212,149,90,0.12);
+    --border: rgba(237,233,226,0.08);
+    --white: #1A1815;
   }
   html { scroll-behavior: smooth; }
   body {
     font-family: 'DM Sans', sans-serif;
-    background: var(--white);
+    background: var(--bg);
     color: var(--ink);
     font-size: 16px;
     line-height: 1.6;
@@ -31,14 +33,14 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(253,252,249,0.92);
+    background: rgba(18,16,14,0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 2rem;
     height: 60px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
   }
   .nav-logo {
     font-family: 'Fraunces', serif;
@@ -61,27 +63,35 @@
   .nav-links a {
     font-size: 14px;
     font-weight: 400;
-    color: var(--ink-muted);
+    color: rgba(237,233,226,0.7);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
   }
-  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover { color: #EDE9E2; }
+  .nav-links li:not(:last-child) a {
+    padding: 6px 14px;
+    border-radius: 40px;
+    border: 1px solid rgba(237,233,226,0.25);
+  }
+  .nav-links li:not(:last-child) a:hover {
+    border-color: rgba(237,233,226,0.6);
+  }
   .nav-logo-hidden { opacity: 0 !important; max-height: 0 !important; padding: 0 !important; visibility: hidden !important; }
   .nav-scrolled { padding: 0.4rem 1.5rem !important; gap: 0 !important; }
   .nav-cta {
     background: var(--ink);
-    color: var(--white) !important;
+    color: var(--bg) !important;
     padding: 8px 18px;
     border-radius: 40px;
     font-size: 13px !important;
     transition: background 0.2s !important;
   }
-  .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--bg) !important; }
   /* HERO */
   .hero {
     min-height: 92vh;
     padding: 6rem 4rem 4rem;
-    background: linear-gradient(135deg, #F5F0E8 0%, #F0E4CC 100%);
+    background: linear-gradient(135deg, #1A1815 0%, #221F1B 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -128,7 +138,7 @@
     align-items: center;
     gap: 8px;
     background: var(--ink);
-    color: var(--white);
+    color: var(--bg);
     padding: 14px 28px;
     border-radius: 40px;
     font-size: 15px;
@@ -136,7 +146,7 @@
     text-decoration: none;
     transition: background 0.2s, transform 0.15s;
   }
-  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); color: var(--bg); }
   .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -151,10 +161,10 @@
     text-decoration: none;
     transition: border-color 0.2s, background 0.2s;
   }
-  .btn-secondary:hover { border-color: var(--ink); background: var(--sand); }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--bg-card); }
   .hero-visual { position: relative; }
   .hero-card-main {
-    background: var(--sand);
+    background: var(--bg-card);
     border-radius: 20px;
     padding: 2rem;
     position: relative;
@@ -168,11 +178,11 @@
     width: 160px;
     height: 160px;
     border-radius: 50%;
-    background: var(--accent-light);
-    opacity: 0.6;
+    background: var(--accent-bg);
+    opacity: 0.4;
   }
   .hero-img-placeholder {
-    background: var(--sand-dark);
+    background: var(--bg-elevated);
     border-radius: 12px;
     height: 260px;
     display: flex;
@@ -182,7 +192,7 @@
     gap: 8px;
     color: var(--ink-faint);
     font-size: 13px;
-    border: 2px dashed rgba(26,24,20,0.15);
+    border: 2px dashed rgba(237,233,226,0.12);
     position: relative;
     z-index: 1;
   }
@@ -226,7 +236,7 @@
     margin-top: 3rem;
   }
   .about-photo {
-    background: var(--sand);
+    background: var(--bg-card);
     border-radius: 20px;
     height: 400px;
     display: flex;
@@ -236,7 +246,7 @@
     gap: 8px;
     color: var(--ink-faint);
     font-size: 13px;
-    border: 2px dashed rgba(26,24,20,0.15);
+    border: 2px dashed rgba(237,233,226,0.12);
   }
   .about-content p {
     font-size: 16px;
@@ -262,7 +272,7 @@
     color: var(--ink-muted);
   }
   /* PROJECTS */
-  #projetos { background: #FAF7F2; width: 100%; max-width: 100%; padding: 6rem 0; }
+  #projetos { background: #161411; width: 100%; max-width: 100%; padding: 6rem 0; }
   .projetos-inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
   .projects-header {
     display: flex;
@@ -272,56 +282,21 @@
   }
   .project-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 1.5rem;
   }
   .project-card {
-    background: var(--white);
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 20px;
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s;
-    cursor: pointer;
   }
   .project-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(26,24,20,0.08);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
   }
-  .project-card.featured {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .project-img {
-    background: var(--sand);
-    height: 220px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--ink-faint);
-    font-size: 12px;
-    margin: 1rem;
-    border-radius: 12px;
-    border: 2px dashed rgba(26,24,20,0.12);
-  }
-  .project-card.featured .project-img {
-    height: auto;
-    min-height: 320px;
-    margin: 0;
-    border-radius: 0;
-    border: none;
-    border-right: 1px solid var(--border);
-    background: var(--sand);
-  }
-  .project-info { padding: 1.5rem; }
-  .project-card.featured .project-info {
-    padding: 2.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+  .project-info { padding: 1.5rem 1.5rem 0.75rem; }
   .project-badge {
     display: inline-block;
     font-size: 11px;
@@ -329,7 +304,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent);
-    background: var(--accent-light);
+    background: var(--accent-bg);
     padding: 4px 10px;
     border-radius: 40px;
     margin-bottom: 0.75rem;
@@ -369,9 +344,103 @@
     color: var(--ink-faint);
     font-style: italic;
   }
+  .project-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 4px 14px;
+    border-radius: 40px;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .project-btn:hover { background: var(--accent); color: var(--bg); }
+  /* CAROUSEL */
+  .carousel-container {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0.75rem 0.75rem;
+    border-radius: 16px;
+  }
+  .carousel-track {
+    display: flex;
+    gap: 10px;
+    transition: transform 0.35s ease;
+  }
+  .carousel-slide {
+    flex: 1;
+    min-width: 0;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .carousel-slide.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-faint);
+    font-size: 28px;
+    font-weight: 300;
+    border: 2px dashed rgba(237,233,226,0.1);
+    border-radius: 8px;
+  }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(26,24,20,0.85);
+    color: var(--ink);
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, opacity 0.2s;
+    backdrop-filter: blur(4px);
+    line-height: 1;
+    padding: 0;
+  }
+  .carousel-btn:hover { background: var(--bg-elevated); }
+  .carousel-btn:active { transform: translateY(-50%) scale(0.95); }
+  .carousel-prev { left: 10px; }
+  .carousel-next { right: 10px; }
+  .carousel-dots {
+    display: none;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0 14px;
+  }
+  .carousel-dots .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    opacity: 0.35;
+    transition: opacity 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .carousel-dots .dot.active {
+    opacity: 1;
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+  .carousel-hint .carousel-track { transition: transform 0.35s ease; }
   /* SERVICES */
   .services-section {
-    background: var(--sand);
+    background: var(--bg-card);
     max-width: 100%;
     padding: 6rem 4rem;
   }
@@ -387,15 +456,15 @@
     margin-top: 3rem;
   }
   .service-item {
-    background: var(--sand);
+    background: var(--bg);
     padding: 2rem 1.75rem;
     transition: background 0.2s;
   }
-  .service-item:hover { background: var(--white); }
+  .service-item:hover { background: var(--bg-elevated); }
   .service-icon {
     width: 40px;
     height: 40px;
-    background: var(--accent-light);
+    background: var(--accent-bg);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -417,7 +486,7 @@
   }
   /* CONTACT */
   .contact-wrap {
-    background: linear-gradient(135deg, #F5F0E8 0%, #F0E4CC 100%);
+    background: linear-gradient(135deg, #1A1815 0%, #221F1B 100%);
     color: var(--ink);
     border-radius: 24px;
     padding: 4rem;
@@ -440,13 +509,13 @@
     align-items: center;
     gap: 1rem;
     padding: 1.25rem 1.5rem;
-    background: var(--white);
+    background: var(--bg);
     border-radius: 14px;
     text-decoration: none;
     transition: background 0.2s;
     border: 1px solid var(--border);
   }
-  .contact-item:hover { background: var(--sand); }
+  .contact-item:hover { background: var(--bg-card); }
   .contact-item-icon {
     width: 44px;
     height: 44px;
@@ -457,8 +526,8 @@
     flex-shrink: 0;
     font-size: 20px;
   }
-  .contact-item-icon.whatsapp { background: rgba(37,211,102,0.15); color: #25D366; }
-  .contact-item-icon.location { background: var(--accent-light); color: var(--accent); }
+  .contact-item-icon.whatsapp { background: rgba(37,211,102,0.12); color: #25D366; }
+  .contact-item-icon.location { background: var(--accent-bg); color: var(--accent); }
   .contact-item-text .label {
     font-size: 11px;
     color: var(--ink-faint);
@@ -503,15 +572,19 @@
     .divider { margin: 0 1.5rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     .project-grid { grid-template-columns: 1fr; }
-    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
-    .project-card.featured .project-img { min-height: 200px; border-right: none; border-bottom: 1px solid var(--border); }
+    .carousel-container { margin: 0 0.75rem 0.75rem; border-radius: 16px; }
+    .carousel-track { gap: 0; }
+    .carousel-slide { flex: 0 0 100%; height: 260px; border-radius: 10px; }
+    .carousel-btn { display: flex; }
+    .carousel-dots { display: flex; }
     .contact-wrap { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
     .services-section { padding: 4rem 1.5rem; }
     .projetos-inner { padding: 0 1.5rem; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
-    nav { flex-direction: column; height: auto; padding: 0.6rem 1.5rem; gap: 0.4rem; }
-    .nav-links { display: flex; justify-content: center; align-items: center; width: 100%; gap: 0.75rem; position: relative; }
+    nav { flex-direction: column; height: auto; padding: 0.8rem 1.5rem; gap: 0.4rem; }
+    .nav-links { display: flex; justify-content: center; align-items: center; width: 100%; gap: 0.6rem; position: relative; }
     .nav-links li:last-child { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+    .nav-links li:not(:last-child) a { padding: 5px 12px; font-size: 13px; border-width: 1px; }
     footer { padding: 2rem 1.5rem; }
   }
 </style>
@@ -519,20 +592,19 @@
 <body>
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">João Vitor</a>
   <ul class="nav-links">
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#projetos">Projetos</a></li>
     <li><a href="#servicos">Serviços</a></li>
-    <li><a href="#contato" class="nav-cta">Contato</a></li>
+    <li><a href="https://wa.me/5527992397793" class="nav-cta">Contato</a></li>
   </ul>
 </nav>
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-content">
-      <h1>Criando <em>presença digital</em> para restaurantes</h1>
-      <p class="hero-desc">Com foco em melhorar a sua marca no ambiente digital.</p>
+      <h1>Fortaleça a presença digital da sua empresa.</h1>
+      <p class="hero-desc">Transforme a forma como sua empresa é vista na internet com um site profissional e pensado para o seu negócio.</p>
       <div class="hero-actions">
         <a href="https://wa.me/5527992397793" class="btn-primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -547,15 +619,15 @@
 <!-- SOBRE -->
 <section id="sobre" style="max-width:1200px;margin:0 auto;padding:6rem 4rem;">
   <div class="section-tag">Sobre mim</div>
-  <h2 class="section-title">Desenvolvedor local</h2>
+  <h2 class="section-title">Desenvolvedor de Soluções Digitais</h2>
   <div class="about-grid">
     <div class="about-photo" style="overflow:hidden;padding:6px;border:none;">
       <img src="Foto Pessoal.jpg" alt="João Vitor" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;">
     </div>
     <div class="about-content">
-      <p>Sou <strong>João Vitor de Oliveira Assis</strong>, desenvolvedor web freelancer baseado em Porto Seguro, Bahia. Estudo Ciências da Computação e combino base técnica sólida com visão de negócio.</p>
-      <p>Trabalho especialmente com <strong>hotéis, pousadas, restaurantes e comércio local</strong> que querem aparecer online, passar profissionalismo e atrair mais clientes, tanto moradores quanto turistas.</p>
-      <p>Meu foco não é somente entregar páginas bonitas. É <strong>entender o seu negócio</strong> e propor ferramentas e soluções além de fortalecer a marca digitalmente, transmitindo qualidade e atraindo quem importa.</p>
+      <p>Sou <strong>João Vitor de Oliveira Assis</strong>, desenvolvedor web freelancer e estudante de Ciência da Computação. Meu trabalho é ajudar empresas a fortalecerem sua presença digital por meio de sites profissionais e, quando necessário, desenvolver soluções personalizadas que atendam às necessidades do negócio.</p>
+      <p>Desenvolvo sites e landing pages personalizados para empresas que desejam transmitir mais credibilidade, destacar seus serviços e fortalecer sua presença digital. Atendo principalmente hotéis, pousadas, restaurantes e comércios locais, mas também desenvolvo soluções para diferentes segmentos.</p>
+      <p>Mais do que criar páginas bonitas, meu objetivo é entender a realidade do seu negócio e desenvolver soluções que agreguem valor. Seja um site profissional para apresentar sua empresa ou um sistema personalizado para resolver uma necessidade específica, cada projeto é pensado para atender aos seus objetivos e oferecer uma experiência de qualidade aos seus clientes.</p>
       <div class="about-tags">
         <span class="tag">HTML / CSS / JS</span>
         <span class="tag">React / NextJS</span>
@@ -577,49 +649,80 @@
     </div>
   </div>
   <div class="project-grid">
-    <!-- Featured -->
-    <div class="project-card featured">
-      <div class="project-img" style="padding:6px;margin:0;border:none;overflow:hidden;background:var(--sand);">
-        <img src="gallo site mobile.png" alt="Print do site Gallo Porto Seguro" style="width:100%;height:100%;min-height:460px;object-fit:cover;border-radius:12px;display:block;">
-      </div>
+    <!-- Gallo Porto Seguro -->
+    <div class="project-card">
       <div class="project-info">
-        <div class="project-badge">Em desenvolvimento</div>
-        <h3 class="project-name">Gallo Porto Seguro, Site Institucional</h3>
-        <p class="project-desc">Projeto focado em apresentar a marca, apresentando suas qualidades e transmitindo confiança e qualidade para os visitantes.</p>
+        <div class="project-badge">Entregue</div>
+        <h3 class="project-name">Gallo Porto Seguro — Institucional</h3>
+        <p class="project-desc">Desenvolvido para reunir em um só lugar as principais informações do restaurante, fortalecendo sua presença digital e transmitindo a história rica da empresa. O site facilita que novos clientes conheçam a marca e suas unidades, seus diferenciais e encontrem rapidamente informações como localização, horários e formas de contato.</p>
         <span class="project-link-placeholder">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           Em construção, disponível em breve
         </span>
       </div>
-    </div>
-    <!-- Gallo Esquina Landing Page -->
-    <div class="project-card">
-      <div class="project-img" style="overflow:hidden;padding:6px;">
-        <img src="esquina.png" alt="Print da landing page Gallo Esquina" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;">
+      <div class="carousel-container" data-current="0">
+        <div class="carousel-track">
+          <div class="carousel-slide"><img src="gallo site mobile.png" alt="Gallo Porto Seguro"></div>
+          <div class="carousel-slide placeholder">+</div>
+          <div class="carousel-slide placeholder">+</div>
+        </div>
+        <button class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
+        <button class="carousel-btn carousel-next" aria-label="Próximo">›</button>
+        <div class="carousel-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
       </div>
+    </div>
+    <!-- Gallo Esquina -->
+    <div class="project-card">
       <div class="project-info">
         <div class="project-badge">Entregue</div>
-        <h3 class="project-name">Gallo Esquina, Landing Page</h3>
-        <p class="project-desc">Página criada para chamar atenção do visitante, construindo um visual que estabelece a identidade da marca e convida o visitante a conhecer a unidade!</p>
-        <a href="https://galloportoseguro.com.br/esquina/" target="_blank" rel="noopener noreferrer" class="project-link">
-          Ver projeto ao vivo
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        <h3 class="project-name">Gallo Esquina — Landing Page</h3>
+        <p class="project-desc">Tem como foco apresentar a unidade de forma envolvente, valorizando sua identidade visual e proporcionando uma primeira impressão marcante. A página destaca o ambiente, a experiência oferecida e convida o visitante a conhecer o restaurante, despertando o interesse pela visita.</p>
+        <a href="https://galloportoseguro.com.br/esquina/" target="_blank" rel="noopener noreferrer" class="project-btn">
+          Ver Página Completa
         </a>
+      </div>
+      <div class="carousel-container" data-current="0">
+        <div class="carousel-track">
+          <div class="carousel-slide"><img src="esquina.png" alt="Gallo Esquina"></div>
+          <div class="carousel-slide placeholder">+</div>
+          <div class="carousel-slide placeholder">+</div>
+        </div>
+        <button class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
+        <button class="carousel-btn carousel-next" aria-label="Próximo">›</button>
+        <div class="carousel-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
       </div>
     </div>
-    <!-- Gallo Buffet Landing Page -->
+    <!-- Gallo Buffet -->
     <div class="project-card">
-      <div class="project-img" style="overflow:hidden;padding:6px;">
-        <img src="buffet.png" alt="Print da landing page Gallo Buffet" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;">
-      </div>
       <div class="project-info">
         <div class="project-badge">Entregue</div>
-        <h3 class="project-name">Gallo Buffet, Landing Page</h3>
-        <p class="project-desc">Página criada para atrair novos clientes, apresentando o serviço, suas qualidades e mostrando imagens que representa o que o cliente pode conseguir ao contratar o serviço.</p>
-        <a href="https://galloportoseguro.com.br/buffet/" target="_blank" rel="noopener noreferrer" class="project-link">
-          Ver projeto ao vivo
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        <h3 class="project-name">Gallo Buffet — Landing Page</h3>
+        <p class="project-desc">Desenvolvida para apresentar o serviço de buffet de forma completa e profissional, valorizando a equipe, a idealizadora do projeto, a qualidade da gastronomia e os detalhes que tornam cada evento especial. A página foi planejada para conduzir o visitante ao contato por meio de um formulário integrado ao WhatsApp.</p>
+        <a href="https://galloportoseguro.com.br/buffet/" target="_blank" rel="noopener noreferrer" class="project-btn">
+          Ver Página Completa
         </a>
+      </div>
+      <div class="carousel-container" data-current="0">
+        <div class="carousel-track">
+          <div class="carousel-slide"><img src="buffet.png" alt="Gallo Buffet"></div>
+          <div class="carousel-slide placeholder">+</div>
+          <div class="carousel-slide placeholder">+</div>
+        </div>
+        <button class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
+        <button class="carousel-btn carousel-next" aria-label="Próximo">›</button>
+        <div class="carousel-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -629,64 +732,64 @@
 <section class="services-section" id="servicos">
   <div class="services-inner">
     <div class="section-tag">Serviços</div>
-    <h2 class="section-title">O que posso fazer <br>pelo seu negócio</h2>
-    <p class="section-desc">Soluções digitais pensadas para o mercado local de Porto Seguro.</p>
+    <h2 class="section-title">Serviços</h2>
+    <p class="section-desc">Soluções digitais pensadas para o seu negócio.</p>
     <div class="services-grid">
       <div class="service-item">
         <div class="service-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
         <div class="service-name">Landing Pages</div>
-        <p class="service-desc">Páginas de alta conversão para campanhas, promoções e eventos do seu negócio.</p>
-      </div>
-      <div class="service-item">
-        <div class="service-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <div class="service-name">Sites Institucionais</div>
-        <p class="service-desc">Presença profissional online que transmite confiança para clientes e turistas.</p>
-      </div>
-      <div class="service-item">
-        <div class="service-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="17" r="1"/></svg>
-        </div>
-        <div class="service-name">Aplicativos</div>
-        <p class="service-desc">Soluções digitais sob medida para as necessidades específicas do seu negócio.</p>
-      </div>
-      <div class="service-item">
-        <div class="service-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <div class="service-name">Manutenção e Atualização</div>
-        <p class="service-desc">Seu site sempre no ar, seguro e atualizado, sem você precisar se preocupar.</p>
-      </div>
-      <div class="service-item">
-        <div class="service-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
-        </div>
-        <div class="service-name">SEO Local</div>
-        <p class="service-desc">Apareça no Google quando turistas pesquisarem pelo seu tipo de negócio em Porto Seguro.</p>
+        <p class="service-desc">Páginas criadas para atrair clientes, destacar promoções ou eventos e facilitar o contato direto com seus clientes.</p>
       </div>
       <div class="service-item">
         <div class="service-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
         </div>
         <div class="service-name">Cardápio Digital</div>
-        <p class="service-desc">QR Code na mesa com cardápio bonito e fácil de atualizar, moderno e prático.</p>
+        <p class="service-desc">Um cardápio moderno com fotos dos pratos, bonito e bem organizado, que fica agradável de ver no celular e facilita a escolha do cliente dentro do restaurante.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="service-name">Sites Institucionais</div>
+        <p class="service-desc">Sites profissionais que apresentam sua empresa, fortalecem sua marca e ajudam clientes a conhecerem melhor o seu negócio.</p>
       </div>
       <div class="service-item">
         <div class="service-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
         </div>
-        <div class="service-name">Integração WhatsApp</div>
-        <p class="service-desc">Botão de contato direto no site para reservas e atendimento rápido pelo WhatsApp.</p>
+        <div class="service-name">Integração com WhatsApp</div>
+        <p class="service-desc">Conexão direta com seus clientes, facilitando reservas, orçamentos e atendimento rápido.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+        </div>
+        <div class="service-name">Presença no Google</div>
+        <p class="service-desc">Estrutura otimizada para que sua empresa seja facilmente encontrada por pessoas que procuram seus serviços.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="17" r="1"/></svg>
+        </div>
+        <div class="service-name">Soluções Personalizadas</div>
+        <p class="service-desc">Sistemas e ferramentas desenvolvidas sob medida para resolver necessidades específicas no dia a dia do seu negócio.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="service-name">Manutenção e Atualização</div>
+        <p class="service-desc">Suporte para manter seu site seguro, atualizado e funcionando corretamente.</p>
       </div>
       <div class="service-item">
         <div class="service-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
         </div>
-        <div class="service-name">O Que Você Precisar</div>
-        <p class="service-desc">Você especifica o que precisa e eu trago uma solução personalizada para o seu negócio.</p>
+        <div class="service-name">O que você precisar</div>
+        <p class="service-desc">Cada negócio é único. Posso desenvolver uma solução personalizada de acordo com sua necessidade.</p>
       </div>
     </div>
   </div>
@@ -719,11 +822,20 @@
           <div class="value">Porto Seguro, Bahia</div>
         </div>
       </div>
+      <div class="contact-item" style="cursor:default;">
+        <div class="contact-item-icon location">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <div class="label">CNPJ</div>
+          <div class="value">66.670.298/0001-55</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 <footer>
-  <p>© 2026 João Vitor, Porto Seguro</p>
+  <p>© 2026 João Vitor, Porto Seguro — CNPJ: 66.670.298/0001-55</p>
 </footer>
 <script>
 const logo = document.querySelector('.nav-logo');
@@ -742,6 +854,108 @@ window.addEventListener('scroll', function() {
     nav.classList.remove('nav-scrolled');
   }
 });
+
+function initCarousel(container) {
+  const track = container.querySelector('.carousel-track');
+  const slides = container.querySelectorAll('.carousel-slide');
+  const dots = container.querySelectorAll('.dot');
+  const prevBtn = container.querySelector('.carousel-prev');
+  const nextBtn = container.querySelector('.carousel-next');
+  let current = 0;
+  let hintTimer = null;
+  let hintCount = 0;
+  let hasStarted = false;
+  let transitioning = false;
+  let hintSlide = -1;
+  const isMobile = () => window.innerWidth <= 768;
+  const total = slides.length;
+
+  function getHintPx() {
+    return 28;
+  }
+
+  function setTrackTransform(percent) {
+    track.style.transform = 'translateX(' + percent + '%)';
+  }
+
+  function goTo(index) {
+    if (!isMobile() || transitioning) return current;
+    transitioning = true;
+    current = (index + total) % total;
+    setTrackTransform(-(current * 100));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    container.dataset.current = current;
+    setTimeout(function() { transitioning = false; }, 400);
+    return current;
+  }
+
+  function playHint() {
+    if (!isMobile() || total < 2) return;
+    if (hintCount >= 3) { clearInterval(hintTimer); return; }
+    hintCount++;
+    hintSlide = current;
+    var basePct = -(current * 100);
+    var hintPx = getHintPx();
+    var cw = container.offsetWidth || 300;
+    var hintPct = (hintPx / cw) * 100;
+    setTrackTransform(basePct - hintPct);
+    container._hintTimers = [
+      setTimeout(function() {
+        if (current === hintSlide) setTrackTransform(basePct);
+      }, 800),
+      setTimeout(function() {
+        if (current === hintSlide) setTrackTransform(basePct);
+      }, 1200)
+    ];
+  }
+
+  function stopHint() {
+    clearInterval(hintTimer);
+    hintCount = 99;
+    if (container._hintTimers) {
+      container._hintTimers.forEach(clearTimeout);
+      container._hintTimers = null;
+    }
+  }
+
+  function onClick(dir) {
+    goTo(dir);
+    stopHint();
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function(e) { e.preventDefault(); onClick(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(e) { e.preventDefault(); onClick(current + 1); });
+  dots.forEach(function(dot, i) {
+    dot.addEventListener('click', function(e) { e.preventDefault(); onClick(i); });
+  });
+
+  function handleResize() {
+    if (isMobile()) {
+      setTrackTransform(-(current * 100));
+    } else {
+      track.style.transform = '';
+    }
+  }
+
+  window.addEventListener('resize', handleResize);
+  if (isMobile()) setTrackTransform(0);
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !hasStarted) {
+        hasStarted = true;
+        observer.unobserve(container);
+        hintCount = 0;
+        playHint();
+        hintTimer = setInterval(playHint, 5000);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  observer.observe(container);
+}
+
+document.querySelectorAll('.carousel-container').forEach(initCarousel);
 </script>
 </body>
 </html>
