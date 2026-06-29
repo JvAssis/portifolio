@@ -91,7 +91,9 @@
   .hero {
     min-height: 92vh;
     padding: 6rem 4rem 4rem;
-    background: linear-gradient(135deg, #1A1815 0%, #221F1B 100%);
+    background:
+      linear-gradient(135deg, rgba(18,16,14,0.88) 0%, rgba(34,31,27,0.88) 100%),
+      url('bg.jpeg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -371,7 +373,7 @@
   .carousel-slide {
     flex: 1;
     min-width: 0;
-    height: 200px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 10px;
     background: var(--bg-card);
@@ -574,7 +576,7 @@
     .project-grid { grid-template-columns: 1fr; }
     .carousel-container { margin: 0 0.75rem 0.75rem; border-radius: 16px; }
     .carousel-track { gap: 0; }
-    .carousel-slide { flex: 0 0 100%; height: 260px; border-radius: 10px; }
+    .carousel-slide { flex: 0 0 100%; aspect-ratio: auto; height: 260px; border-radius: 10px; }
     .carousel-btn { display: flex; }
     .carousel-dots { display: flex; }
     .contact-wrap { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
@@ -586,6 +588,15 @@
     .nav-links li:last-child { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
     .nav-links li:not(:last-child) a { padding: 5px 12px; font-size: 13px; border-width: 1px; }
     footer { padding: 2rem 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    nav { padding: 0.6rem 1rem; }
+    .nav-links { gap: 0.35rem; }
+    .nav-links li:not(:last-child) a { padding: 4px 8px; font-size: 11px; border-width: 1px; }
+    .nav-cta { padding: 5px 12px; font-size: 11px !important; }
+  }
+  @media (min-width: 769px) {
+    .carousel-slide { height: 300px; aspect-ratio: auto; }
   }
 </style>
 </head>
@@ -625,7 +636,7 @@
       <img src="Foto Pessoal.jpg" alt="João Vitor" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;">
     </div>
     <div class="about-content">
-      <p>Sou <strong>João Vitor de Oliveira Assis</strong>, desenvolvedor web freelancer e estudante de Ciência da Computação. Meu trabalho é ajudar empresas a fortalecerem sua presença digital por meio de sites profissionais e, quando necessário, desenvolver soluções personalizadas que atendam às necessidades do negócio.</p>
+      <p>Sou <strong>João Vitor de Oliveira Assis</strong>, desenvolvedor web freelancer. Meu trabalho é ajudar empresas a fortalecerem sua presença digital por meio de sites profissionais e, quando necessário, desenvolver soluções personalizadas que atendam às necessidades do negócio.</p>
       <p>Desenvolvo sites e landing pages personalizados para empresas que desejam transmitir mais credibilidade, destacar seus serviços e fortalecer sua presença digital. Atendo principalmente hotéis, pousadas, restaurantes e comércios locais, mas também desenvolvo soluções para diferentes segmentos.</p>
       <p>Mais do que criar páginas bonitas, meu objetivo é entender a realidade do seu negócio e desenvolver soluções que agreguem valor. Seja um site profissional para apresentar sua empresa ou um sistema personalizado para resolver uma necessidade específica, cada projeto é pensado para atender aos seus objetivos e oferecer uma experiência de qualidade aos seus clientes.</p>
       <div class="about-tags">
@@ -652,7 +663,7 @@
     <!-- Gallo Porto Seguro -->
     <div class="project-card">
       <div class="project-info">
-        <div class="project-badge">Entregue</div>
+        <div class="project-badge">Em desenvolvimento</div>
         <h3 class="project-name">Gallo Porto Seguro — Institucional</h3>
         <p class="project-desc">Desenvolvido para reunir em um só lugar as principais informações do restaurante, fortalecendo sua presença digital e transmitindo a história rica da empresa. O site facilita que novos clientes conheçam a marca e suas unidades, seus diferenciais e encontrem rapidamente informações como localização, horários e formas de contato.</p>
         <span class="project-link-placeholder">
@@ -662,9 +673,9 @@
       </div>
       <div class="carousel-container" data-current="0">
         <div class="carousel-track">
-          <div class="carousel-slide"><img src="gallo site mobile.png" alt="Gallo Porto Seguro"></div>
-          <div class="carousel-slide placeholder">+</div>
-          <div class="carousel-slide placeholder">+</div>
+          <div class="carousel-slide"><img src="gallo site.png" alt="Gallo Porto Seguro"></div>
+          <div class="carousel-slide"><img src="gallo site 2.png" alt="Gallo Porto Seguro"></div>
+          <div class="carousel-slide"><img src="gallo site 3.png" alt="Gallo Porto Seguro"></div>
         </div>
         <button class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
         <button class="carousel-btn carousel-next" aria-label="Próximo">›</button>
@@ -688,8 +699,8 @@
       <div class="carousel-container" data-current="0">
         <div class="carousel-track">
           <div class="carousel-slide"><img src="esquina.png" alt="Gallo Esquina"></div>
-          <div class="carousel-slide placeholder">+</div>
-          <div class="carousel-slide placeholder">+</div>
+          <div class="carousel-slide"><img src="esquina 2.png" alt="Gallo Esquina"></div>
+          <div class="carousel-slide"><img src="esquina 3.png" alt="Gallo Esquina"></div>
         </div>
         <button class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
         <button class="carousel-btn carousel-next" aria-label="Próximo">›</button>
@@ -713,8 +724,8 @@
       <div class="carousel-container" data-current="0">
         <div class="carousel-track">
           <div class="carousel-slide"><img src="buffet.png" alt="Gallo Buffet"></div>
-          <div class="carousel-slide placeholder">+</div>
-          <div class="carousel-slide placeholder">+</div>
+          <div class="carousel-slide"><img src="buffet 2.png" alt="Gallo Buffet"></div>
+          <div class="carousel-slide"><img src="buffet 3.png" alt="Gallo Buffet"></div>
         </div>
         <button class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
         <button class="carousel-btn carousel-next" aria-label="Próximo">›</button>
