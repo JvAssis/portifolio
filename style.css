@@ -1270,11 +1270,11 @@ main { position: relative; }
 .deck-card { position: absolute; top: 0; left: 0; width: var(--cw); aspect-ratio: 3 / 4; box-sizing: border-box;
   display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; border-radius: 18px; overflow: hidden;
   border: 1px solid rgba(255,255,255,.14); box-shadow: 0 25px 60px rgba(0,0,0,.55);
-  background: linear-gradient(transparent 55%, rgba(8,8,12,.9)), var(--foto) center / cover, var(--base);
+  background: var(--foto) center / cover, var(--base);
   }
 .deck-card.gallo-porto-seguro { --base: linear-gradient(150deg, #243326, #6d7350); }
-.deck-card.berg-food { --base: linear-gradient(150deg, #2a1712, #9a5a32); }
-.deck-card.gallo-buffet { --base: linear-gradient(150deg, #2a1d26, #8a6670); }
+.deck-card.casa-dende { --base: linear-gradient(150deg, #2a1712, #9a5a32); }
+.deck-card.gallo-esquina { --base: linear-gradient(150deg, #2a1d26, #8a6670); }
 .deck-card.active { z-index: 3; transform: var(--p0); }
 .deck-card.next-card { z-index: 2; transform: var(--p1); filter: brightness(.55); cursor: pointer; }
 .deck-card.last-card { z-index: 1; transform: var(--p2); filter: brightness(.35); }
@@ -1288,7 +1288,7 @@ main { position: relative; }
   .deck { --cw: min(700px, 38vw); --p1: translateX(22%) scale(.88); --p2: translateX(39%) scale(.77);
     width: calc(var(--cw) * 1.28); aspect-ratio: 1.28 / .625; }
   .deck-card { aspect-ratio: 16 / 10;
-    background: linear-gradient(transparent 58%, rgba(8,8,12,.92)), var(--foto) top center / cover, var(--base); }
+    background: var(--foto) top center / cover, var(--base); }
 }
 @media (max-width: 767px) {
   .work { grid-template-columns: minmax(0, 1fr); gap: 30px; }
@@ -1298,7 +1298,8 @@ main { position: relative; }
   .deck { --cw: min(260px, calc((88vw - 84px) / 1.25)); --p1: translateX(20%) scale(.88); --p2: translateX(36%) scale(.77);
     width: calc(var(--cw) * 1.25); aspect-ratio: 1.25 / 1.7778; }
   .deck-card { aspect-ratio: 9 / 16; padding: 16px;
-    background: linear-gradient(transparent 62%, rgba(8,8,12,.92)), var(--foto-mobile) top center / cover, var(--foto) center / cover, var(--base); }
+    background: var(--foto-mobile) top center / cover, var(--base); }
+  .deck-card.sem-mobile { background: var(--foto) center / cover, var(--base); }
   .deck-card p { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .deck-card, .work-item { transition: none !important; animation: none !important; } }
@@ -1378,7 +1379,7 @@ main { position: relative; }
     0 24px 40px -12px rgba(0,0,0,.7); }
 .work-text::after { padding: 1px; background: linear-gradient(135deg, rgba(179,155,255,.32), transparent 28%, transparent 74%, rgba(139,92,246,.26)); }
 
-/* Contato sobe por cima dos Projetos, ocupando 40% da tela */
+/* Contato compacto no fim da página */
 .projects { min-height: 100svh; }
 .projects-head, .work { position: relative; z-index: 6; }
 .contact { z-index: 7; min-height: 40svh; padding: 26px 6vw 16px; display: flex; flex-direction: column; justify-content: center;
@@ -1395,22 +1396,129 @@ main { position: relative; }
   .contact footer { grid-column: 1 / -1; }
 }
 
-/* Contato como painel que sobe sozinho */
-.painel .contact { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 100svh; overflow-y: auto;
-  transform: translateY(105%); visibility: hidden;
-  transition: transform .65s cubic-bezier(.22,.8,.25,1), visibility 0s .65s; }
-.painel.contato-aberto .contact { transform: none; visibility: visible; transition: transform .65s cubic-bezier(.22,.8,.25,1); }
-/* desfoque: suave no começo, forte no final */
-.projects-head, .work, .trails > * { transition: filter .65s cubic-bezier(.55,0,.85,.4), opacity .65s cubic-bezier(.55,0,.85,.4); }
-.contato-aberto .projects-head, .contato-aberto .work { filter: blur(12px) brightness(.7); }
-.contato-aberto .trails > * { opacity: .2; }
-.call-contact { display: block; margin: 40px auto 0; position: relative; z-index: 6; cursor: pointer;
-  background: none; border: 0; padding: 12px 20px; color: #c2b6ea; font: 500 13px "DM Sans", sans-serif; }
+/* Contato em rolagem natural, com um respiro grande depois dos Projetos */
 .projects { padding-bottom: 28px; }
+.contact { margin-top: 20svh; }  /* distância até o Contato começar a subir */
 
 /* descritivo com a mesma largura de uma seta até a outra */
 @media (min-width: 1024px) {
   .work { --cw: min(700px, 55vw, 80vh); }
   .work .deck { --cw: inherit; }
   .work-text { width: calc(var(--cw) * 1.28 + 128px); }
+}
+
+/* celular: o blur do brilho atrás do notebook custa caro e o degradê já é suave */
+@media (max-width: 767px) { .laptop-halo { filter: none; } }
+
+/* celular deitado: tudo precisa caber na altura */
+@media (orientation: landscape) and (max-height: 500px) {
+  .intro { min-height: 100svh; }
+  .intro h1 { font-size: 34px; margin: 0 0 8px; }
+  .intro-copy { bottom: 64px; }
+  .intro-copy p { font-size: 13px; }
+  .intro-actions { margin-top: 12px; }
+  .intro-actions .contact-button { margin-top: 0; padding-block: 11px; }
+  .work .deck { --cw: min(340px, 50svh); }
+  .projects { padding-top: 82px; }
+  .projects h2 { font-size: 30px; }
+  .work { margin-top: 14px; }
+}
+
+/* o Contato desliza por cima: Sobre + Projetos (e as linhas) param juntos; "top" vem do script.js */
+.stack { position: relative; }
+
+/* desfoque enquanto o Contato está por cima: suave no começo, forte no final */
+.projects-head, .work, .trails > * { transition: filter .65s cubic-bezier(.55,0,.85,.4), opacity .65s cubic-bezier(.55,0,.85,.4); }
+.contato-aberto .projects-head, .contato-aberto .work { filter: blur(12px) brightness(.7); }
+.contato-aberto .trails > * { opacity: .2; }
+
+/* painel de contato aberto pelos links, por cima de qualquer seção */
+.sheet-shade { position: fixed; inset: 0; z-index: 35; background: rgba(8,8,12,.45);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  opacity: 0; visibility: hidden; transition: opacity .65s cubic-bezier(.55,0,.85,.4), visibility 0s .65s; }
+.sheet-shade.open { opacity: 1; visibility: visible; transition: opacity .65s cubic-bezier(.55,0,.85,.4); }
+.contact.contact-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 36; margin: 0; padding-top: 44px;
+  max-height: calc(100svh - 80px); overflow-y: auto; overscroll-behavior: contain;
+  transform: translateY(105%); visibility: hidden; transition: transform .65s cubic-bezier(.22,.8,.25,1), visibility 0s .65s; }
+.contact.contact-sheet.open { transform: none; visibility: visible; transition: transform .65s cubic-bezier(.22,.8,.25,1); }
+.sheet-close { position: absolute; top: 8px; right: 14px; z-index: 3; width: 40px; height: 40px; border: 0; background: none;
+  color: #c2b6ea; font-size: 26px; cursor: pointer; }
+
+/* "Ver projeto": à direita no computador, centralizado no celular */
+@media (min-width: 1024px) {
+  .work-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-content: start; }
+  .work-item::before, .work-title, .work-item p { grid-column: 1; }
+  .work-item p { margin-bottom: 0; }
+  .work-item .contact-button.contact-button { grid-column: 2; grid-row: 2 / 4; align-self: center; justify-self: end; }
+}
+@media (max-width: 767px) {
+  .work-item .contact-button.contact-button { display: flex; width: max-content; margin-inline: auto; }
+}
+
+/* cards na proporção das próprias imagens (--r = altura / largura, medido pelo script.js) */
+.work { --r-pc: .625; --r-cel: 1.7778; }
+@media (min-width: 1024px) {
+  .work { --cw: min(700px, 55vw, calc(50vh / var(--r-pc))); }
+  .work .deck { aspect-ratio: 1.28 / var(--r-pc); }
+  .work .deck-card { aspect-ratio: 1 / var(--r-pc); }
+}
+@media (max-width: 767px) {
+  .work .deck { --cw: min(260px, calc((88vw - 84px) / 1.25), calc(462px / var(--r-cel))); aspect-ratio: 1.25 / var(--r-cel); }
+  .work .deck-card { aspect-ratio: 1 / var(--r-cel); }
+}
+
+/* botões do descritivo */
+.work-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button.contact-button { border: 0; cursor: pointer; font-family: inherit; justify-content: center; }
+@media (min-width: 1024px) { .work-actions { grid-column: 2; grid-row: 2 / 4; align-self: center; flex-direction: column; align-items: stretch; }
+  .work-actions .contact-button.contact-button { justify-content: center; align-self: stretch; } }
+@media (max-width: 767px) { .work-actions { flex-direction: column; align-items: center; } }
+
+/* modal com o mesmo visual do descritivo */
+html { scrollbar-gutter: stable; }
+html:has(.modal[open]) { overflow: hidden; }
+.modal { border: 0; padding: 0; background: none; color: var(--text-main); width: min(960px, 94vw); max-width: none; max-height: 94svh; overflow: visible; }
+.modal[open] { display: flex; align-items: center; gap: 16px; }
+.modal::backdrop { background: rgba(5,5,10,.82); }
+.modal .arrow { flex: none; background: rgba(11,12,17,.85); }
+.modal-panel { position: relative; flex: 1; min-width: 0; max-height: 92svh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 26px 30px; border-radius: 40px 18px; border: 1px solid rgba(179,155,255,.2); background: rgb(12,10,24);
+  box-shadow: inset 12px 12px 30px -24px rgba(167,139,250,.3), inset -12px -8px 30px -26px rgba(124,77,255,.25), 0 24px 40px -12px rgba(0,0,0,.7); }
+.modal-close { position: absolute; top: 4px; right: 14px; z-index: 2; border: 0; background: none; color: #c2b6ea; font-size: 26px; cursor: pointer; }
+.modal-shot { position: relative; margin-top: 14px; height: min(52svh, 520px); border-radius: 14px; overflow: hidden; background: #07070d; }
+.modal-shot img { width: 100%; height: 100%; object-fit: contain; }
+.modal-shot img[hidden] { display: none; }
+.modal-shot button { position: absolute; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: rgba(11,12,17,.75); color: #fff; font-size: 24px; cursor: pointer; }
+.modal-shot button[hidden] { display: none; }
+.shot-prev { left: 10px; }
+.shot-next { right: 10px; }
+.shot-count { position: absolute; bottom: 8px; left: 50%; translate: -50%; font-size: 12px; background: rgba(11,12,17,.75); border-radius: 20px; padding: 3px 10px; }
+.shot-count:empty { display: none; }
+.modal-line { display: block; width: 52px; height: 3px; border-radius: 3px; background: #8b5cf6; margin: 22px 0 14px; }
+.modal h3 { font: 700 clamp(26px, 3.2vw, 40px)/1.05 "Manrope", sans-serif; text-transform: uppercase; margin: 0 0 12px; }
+.modal p { margin: 0; color: #c9c7d8; line-height: 1.65; white-space: pre-line; }
+@media (max-width: 767px) {
+  .modal[open] { flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  .modal-panel { order: -1; flex: 0 0 100%; max-height: calc(92svh - 54px); padding: 26px 18px; }
+  .modal-shot { height: 44svh; }
+}
+@media (orientation: landscape) and (max-height: 500px) { .modal-shot { height: 58svh; } }
+
+/* fundo do modal entra e sai junto com o painel */
+@keyframes shadeIn { from { opacity: 0; } }
+@keyframes shadeOut { to { opacity: 0; } }
+.modal[open]::backdrop { animation: shadeIn .65s cubic-bezier(.55,0,.85,.4) backwards; }
+.modal.closing::backdrop { animation: shadeOut .3s ease forwards; }
+
+/* logo à esquerda do título */
+.work-title { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.work-title h3 { margin: 0; min-width: 0; }
+.work-title .card-logo { width: 56px; height: 56px; font: 700 16px "Manrope", sans-serif; }
+@media (max-width: 767px) { .work-title { gap: 12px; } .work-title .card-logo { width: 44px; height: 44px; font-size: 13px; } }
+
+/* celular: a área do baralho não pode encolher, senão o card invade o descritivo */
+@media (max-width: 767px) {
+  .deck-wrap { gap: 6px; }
+  .work .deck { flex: none; --cw: min(260px, calc((88vw - 100px) / 1.25), calc(462px / var(--r-cel))); }
 }

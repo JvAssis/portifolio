@@ -1,11 +1,18 @@
-Coloque aqui as imagens dos cards.
+Coloque aqui, com estes nomes exatos (minúsculas, com espaços, sem acento):
 
-Computador e tablet (prints horizontais 16:10, ex.: 1600x1000):
-gallo-porto-seguro.jpg, berg-food.jpg, gallo-buffet.jpg
+desktop gallo porto seguro.png
+desktop casa dende.png
+desktop gallo esquina.png
+mobile gallo porto seguro.png
+mobile casa dende.png
+mobile gallo esquina.png
 
-Celular, até 767px (prints verticais 9:16, ex.: 1080x1920):
-gallo-porto-seguro-mobile.jpg, berg-food-mobile.jpg, gallo-buffet-mobile.jpg
-Sem eles, o card do celular usa o centro da imagem de computador.
+O card se ajusta à proporção das imagens. Use a mesma proporção nas três de cada tipo.
 
-Logos (quadradas):
-gallo-porto-seguro-logo.png, berg-food-logo.png, gallo-buffet-logo.png
+Logos (opcionais, quadradas):
+gallo-porto-seguro-logo.png, casa-dende-logo.png, gallo-esquina-logo.png
+
+Prints do modal "Conhecer mais" (pasta galeria, numerados sem pular, a partir de 1):
+galeria/casa dende 1.png, galeria/casa dende 2.png...
+galeria/gallo esquina 1.png, galeria/gallo porto seguro 1.png...
+O texto longo de cada projeto fica no index.html, em class="work-more".

@@ -76,7 +76,6 @@ const SceneSetup = {
       scrollHint: document.querySelector('.intro-scroll-hint'),
       aboutCopyItems: document.querySelectorAll('.about-copy > *'),
       laptopRig: document.querySelector('.laptop-rig'),
-      projectActive: document.querySelector('.deck-card.active'),
     };
   },
 
@@ -163,7 +162,9 @@ const AmbientMotion = {
     const computerInner = refs.computer?.querySelector('.scene-layer-ambient');
     const elementsInner = refs.elements?.querySelector('.scene-layer-ambient');
 
-    if (bgInner) {
+    const phone = matchMedia('(max-width: 767px)').matches;
+
+    if (bgInner && !phone) {
       tweens.push(
         gsap.to(bgInner, {
           scale: SCENE_CONFIG.ambient.background.scale,
@@ -214,7 +215,7 @@ const AmbientMotion = {
       );
     }
 
-    if (refs.light) {
+    if (refs.light && !phone) {
       tweens.push(
         gsap.to(refs.light, {
           opacity: SCENE_CONFIG.ambient.light.opacity,
@@ -226,7 +227,12 @@ const AmbientMotion = {
       );
     }
 
-    return () => tweens.forEach((t) => t.kill());
+    const watcher = new IntersectionObserver(([entry]) => {
+      tweens.forEach((t) => t.paused(!entry.isIntersecting));
+    });
+    watcher.observe(refs.intro);
+
+    return () => { watcher.disconnect(); tweens.forEach((t) => t.kill()); };
   },
 };
 
@@ -282,6 +288,7 @@ const AutoAdvance = {
     }, { passive: true });
     addEventListener('touchstart', () => { stop(); touching = true; byUser = true; start = last; }, { passive: true });
     addEventListener('touchend', () => { touching = false; go(); }, { passive: true });
+    addEventListener('touchcancel', () => { touching = false; }, { passive: true });
     addEventListener('keydown', (e) => { stop(); byUser = true; if (!e.repeat) start = last; });
     addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') byUser = false; });
     addEventListener('click', (e) => { if (e.target.closest('a')) { stop(); byUser = false; } });
@@ -403,44 +410,6 @@ const ScrollParallax = {
    6. ABOUT, CODE WATERFALL & PROJECTS CAROUSEL
    ===================================================================== */
 const AboutAndProjects = {
-  buildCodeWaterfall() {
-    const waterfall = document.querySelector('.code-waterfall');
-    if (!waterfall) return;
-
-    const snippets = [
-      '<section>',
-      'display: grid;',
-      'const site =',
-      '<article>',
-      'transform:',
-      'opacity: 1;',
-      '</section>',
-      'gap: 24px;',
-      '<main>',
-      'return ui;',
-      'overflow:',
-      '<span>',
-      '</main>',
-      'flex: 1;',
-    ];
-
-    waterfall.innerHTML = '';
-    const columns = window.innerWidth < 768 ? 14 : 22;
-
-    for (let i = 0; i < columns; i++) {
-      const col = document.createElement('span');
-      col.className = 'code-column';
-      col.textContent = Array.from(
-        { length: 10 },
-        (_, j) => snippets[(i + j * 3) % snippets.length]
-      ).join('   ');
-      col.style.animationDuration = `${4.8 + (i % 6) * 0.6}s`;
-      col.style.animationDelay = `${-Math.random() * 6}s`;
-      col.style.opacity = `${0.32 + (i % 5) * 0.14}`;
-      waterfall.appendChild(col);
-    }
-  },
-
   initCarousel() {
     const deck = document.querySelector('.deck');
     const cards = [...document.querySelectorAll('.deck-card')];
@@ -499,14 +468,29 @@ const AboutAndProjects = {
     document.querySelector('.prev')?.addEventListener('click', () => move(-1));
     deck.addEventListener('click', (e) => { if (e.target.closest('.next-card')) move(1); });
 
-    let startX = 0;
-    deck.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    let startX = 0, startY = 0;
+    deck.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
     deck.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 45) move(dx < 0 ? 1 : -1);
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
     }, { passive: true });
 
     render(0);
+
+    // mede as imagens para o card ter a mesma proporção delas (e só busca a de computador no celular se faltar a vertical)
+    const phone = matchMedia('(max-width: 767px)').matches;
+    const desktop = matchMedia('(min-width: 1024px)').matches;
+    if (!phone && !desktop) return; // no tablet o card continua 3:4
+    const work = document.querySelector('.work');
+    cards.forEach((card) => {
+      const url = card.style.getPropertyValue(phone ? '--foto-mobile' : '--foto').match(/'(.+)'/)?.[1];
+      if (!url) return;
+      const img = new Image();
+      img.onload = () => work.style.setProperty(phone ? '--r-cel' : '--r-pc', (img.naturalHeight / img.naturalWidth).toFixed(4));
+      if (phone) img.onerror = () => card.classList.add('sem-mobile');
+      img.src = url;
+    });
   },
 
   initScrollReveals(refs) {
@@ -527,30 +511,10 @@ const AboutAndProjects = {
 
     if (refs.laptopRig) {
       // notebook e linhas (.trails, criado em trails.js) surgem juntos
-      gsap.from([refs.laptopRig, '.trails'], {
-        y: 70,
-        opacity: 0,
-        scale: 0.94,
-        scrollTrigger: {
-          trigger: '.about-visual',
-          start: 'top 84%',
-          end: 'top 32%',
-          scrub: 0.9,
-        },
-      });
-    }
-
-    if (refs.projectActive) {
-      gsap.from('.deck-wrap', {
-        y: 45,
-        opacity: 0,
-        scrollTrigger: {
-          trigger: '.deck',
-          start: 'top 84%',
-          end: 'top 42%',
-          scrub: 0.85,
-        },
-      });
+      const reveal = () => ({ trigger: '.about-visual', start: 'top 84%', end: 'top 32%', scrub: 0.9 });
+      const phone = matchMedia('(max-width: 767px)').matches;
+      gsap.from(refs.laptopRig, { y: 70, opacity: 0, scale: 0.94, scrollTrigger: reveal() });
+      gsap.from('.trails', { opacity: 0, ...(phone ? {} : { y: 70, scale: 0.94 }), scrollTrigger: reveal() });
     }
 
   },
@@ -562,7 +526,6 @@ const AboutAndProjects = {
 function initPortfolio() {
   const refs = SceneSetup.getRefs();
   SceneSetup.bindHeaderScroll(refs.topbar);
-  AboutAndProjects.buildCodeWaterfall();
   AboutAndProjects.initCarousel();
 
   // Fallback seguro caso GSAP não carregue
@@ -635,68 +598,93 @@ window.ScrollTrigger?.config({ ignoreMobileResize: true });
 
 document.addEventListener('DOMContentLoaded', initPortfolio);
 
-/* Contato como painel: a rolagem termina nos Projetos e um NOVO gesto chama o Contato.
-   Nada é reposicionado durante a rolagem, por isso não treme no celular. */
+/* Contato por cima dos Projetos: o navegador fixa o bloco (sticky), sem mover nada a cada quadro.
+   Ele para quando o conteúdo acaba; o respiro (margin-top do Contato) passa antes de o Contato aparecer. */
+(() => {
+  const stack = document.querySelector('.stack');
+  const projects = document.querySelector('.projects');
+  if (!stack || !projects) return;
+
+  const place = () => {
+    // o fim do bloco para no fim da tela (lvh não muda com a barra do navegador)
+    stack.style.top = `calc(100lvh - ${stack.offsetHeight}px)`;
+    stack.style.position = 'sticky';
+  };
+  new ResizeObserver(place).observe(stack);
+  addEventListener('resize', place);
+
+  // com o bloco fixado, o link nativo erraria o destino: calcula a posição original
+  addEventListener('click', (e) => {
+    const link = e.target.closest('a[href="#inicio"], a[href="#sobre"], a[href="#projetos"]');
+    if (!link) return;
+    e.preventDefault();
+    const start = stack.previousElementSibling.getBoundingClientRect().bottom + scrollY;
+    // a intro fica fixada pela animação: o destino dela é sempre o topo da página
+    const top = link.hash === '#inicio' ? 0 : start + document.querySelector(link.hash).offsetTop;
+    scrollTo({ top, behavior: 'smooth' });
+  });
+})();
+
+/* liga o desfoque quando o Contato já subiu um pouco (sem cálculo a cada quadro) */
 (() => {
   const main = document.querySelector('main');
   const contact = document.querySelector('.contact');
-  const projects = document.querySelector('.projects');
-  if (!main || !contact || !projects) return;
+  if (!main || !contact) return;
+  new IntersectionObserver(([entry]) => {
+    main.classList.toggle('contato-aberto', entry.intersectionRatio >= 0.2);
+  }, { threshold: [0, 0.2] }).observe(contact);
+})();
 
-  const call = document.createElement('button');
-  call.type = 'button';
-  call.className = 'call-contact';
-  call.textContent = 'Contato ↑';
-  projects.appendChild(call);
-  main.classList.add('painel');
+/* "Contato" em qualquer ponto da página: uma cópia da seção sobe por cima, sem rolar */
+(() => {
+  const contact = document.querySelector('.contact');
+  if (!contact) return;
 
-  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 8;
-  const isOpen = () => main.classList.contains('contato-aberto');
-  const open = (v) => main.classList.toggle('contato-aberto', v);
-  let wanted = false; // clicou num link de contato e ainda está rolando até o fim
+  const shade = document.createElement('div');
+  shade.className = 'sheet-shade';
+  const sheet = contact.cloneNode(true);
+  sheet.removeAttribute('id');
+  sheet.classList.add('contact-sheet');
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-label', 'Contato');
+  const x = document.createElement('button');
+  x.type = 'button';
+  x.className = 'sheet-close';
+  x.setAttribute('aria-label', 'Fechar contato');
+  x.textContent = '×';
+  sheet.prepend(x);
+  document.body.append(shade, sheet);
 
-  const goContact = () => {
-    if (atEnd()) return open(true);
-    wanted = true;
-    scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  const isOpen = () => sheet.classList.contains('open');
+  const set = (v) => {
+    sheet.classList.toggle('open', v);
+    shade.classList.toggle('open', v);
   };
-  call.addEventListener('click', goContact);
+
   addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
-    if (link.hash === '#contato') { e.preventDefault(); goContact(); }
-    else { wanted = false; open(false); }
+    if (link.hash !== '#contato') return set(false);
+    e.preventDefault();
+    // se a seção real já está aparecendo, só termina de rolar até ela
+    if (contact.getBoundingClientRect().top < innerHeight) {
+      scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    } else set(true);
   });
-  addEventListener('load', () => { if (location.hash === '#contato') goContact(); });
+  x.addEventListener('click', () => set(false));
+  shade.addEventListener('click', () => set(false));
 
-  addEventListener('scroll', () => {
-    if (wanted && atEnd()) { wanted = false; open(true); }
-    else if (isOpen() && !atEnd()) open(false);
-  }, { passive: true });
-
-  // toque: só vale se o dedo encostou quando a página JÁ estava no fim
-  let y0 = 0, readyTouch = false;
-  addEventListener('touchstart', (e) => { wanted = false; y0 = e.touches[0].clientY; readyTouch = atEnd(); }, { passive: true });
-  addEventListener('touchend', (e) => {
-    const dy = e.changedTouches[0].clientY - y0;
-    if (dy < -40 && readyTouch) open(true);
-    if (dy > 40) open(false);
-  }, { passive: true });
-
-  // mouse/trackpad: a inércia do mesmo gesto não conta, precisa de uma pausa
-  let last = 0, readyWheel = false, sum = 0;
-  addEventListener('wheel', (e) => {
-    const now = performance.now();
-    if (now - last > 220) { readyWheel = atEnd(); sum = 0; }
-    last = now;
-    wanted = false;
-    sum += e.deltaY;
-    if (sum > 40 && readyWheel) open(true);
-    if (e.deltaY < 0) open(false);
-  }, { passive: true });
-
+  // rolar a página (fora do painel) ou apertar Esc e setas fecha
+  const away = (e) => { if (isOpen() && !sheet.contains(e.target)) set(false); };
+  addEventListener('wheel', away, { passive: true });
+  addEventListener('touchmove', away, { passive: true });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' || e.key === 'ArrowUp' || e.key === 'PageUp') open(false);
-    else if (!e.repeat && atEnd() && (e.key === 'ArrowDown' || e.key === 'PageDown')) open(true);
+    if (isOpen() && /^(Escape|Arrow|Page|Home|End)/.test(e.key)) set(false);
   });
+  // deslizar o painel para baixo também fecha
+  let y0 = 0;
+  sheet.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener('touchend', (e) => {
+    if (sheet.scrollTop <= 0 && e.changedTouches[0].clientY - y0 > 60) set(false);
+  }, { passive: true });
 })();

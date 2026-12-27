@@ -1,6 +1,6 @@
 // Linhas que saem do notebook e chegam aos cards de projeto
 (() => {
-  const main = document.querySelector('main');
+  const main = document.querySelector('.stack');
   const stage = document.querySelector('.laptop-stage');
   const carousel = document.querySelector('.deck');
   if (!main || !stage || !carousel) return;
@@ -126,13 +126,18 @@
   }
 
   // anima só o trecho visível na tela, em vez da página inteira
-  let last = 0, size = '';
+  let last = 0, size = '', raf = 0, tall = 0;
+  const onScreen = new Set();
+  const play = () => { if (!raf && onScreen.size) raf = requestAnimationFrame(frame); };
   function frame(now) {
-    if (!still) requestAnimationFrame(frame);
-    if (now - last < 32) return; // ~30 quadros por segundo bastam para este efeito
+    raf = 0;
+    if (!still) play();
+    if (!still && now - last < 32) return; // ~30 quadros por segundo bastam para este efeito
     last = now;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    const W = main.offsetWidth, H = Math.min(height, innerHeight + 300);
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 768 ? 1.25 : 1.5);
+    // a barra do navegador muda innerHeight; o canvas só cresce, não é recriado a cada vez
+    tall = Math.max(tall, innerHeight);
+    const W = main.offsetWidth, H = Math.min(height, tall + 300);
     const seen = -main.getBoundingClientRect().top;
     if (!height || seen > height) return;
     const top = Math.max(0, Math.min(seen - 150, height - H));
@@ -189,10 +194,16 @@
       if (key === layout || !card) return;
       layout = key;
       draw();
-      if (still) requestAnimationFrame(frame);
+      play();
     }, 150);
   };
-  if (!still) requestAnimationFrame(frame);
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+    play();
+  });
+  main.querySelectorAll('.about, .projects').forEach((s) => watcher.observe(s));
+  // com movimento reduzido não há animação contínua: redesenha ao rolar
+  if (still) addEventListener('scroll', play, { passive: true });
   addEventListener('load', redraw);
   addEventListener('resize', redraw);
   new ResizeObserver(redraw).observe(main);
