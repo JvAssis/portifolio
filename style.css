@@ -277,26 +277,8 @@ a {
   margin-top: 24px;
 }
 
-.round-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 0 0 10px;
-  font-size: 13px;
-  font-weight: 500;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
 
-.round-link:hover {
-  color: #fff;
-  border-color: var(--accent-bright);
-}
 
-.round-link span {
-  color: var(--accent-bright);
-  font-size: 17px;
-}
 
 .intro-meta-inline {
   font-size: 9px;
@@ -1280,10 +1262,8 @@ main { position: relative; }
 .work-item { grid-area: 1 / 1; max-width: 440px; opacity: 0; visibility: hidden; transform: translateX(-28px);
   transition: opacity .4s ease, transform .4s ease, visibility 0s .4s; }
 .work-item.active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .35s, transform .45s ease .35s; }
-.work-item > span { font: 500 10px "JetBrains Mono", monospace; letter-spacing: 2px; color: var(--accent); }
 .work-item h3 { font: 700 clamp(34px, 4.4vw, 64px)/1 "Manrope", sans-serif; text-transform: uppercase; margin: 16px 0; }
 .work-item p { color: var(--text-dim); line-height: 1.65; margin: 0 0 24px; }
-.work-item a { color: inherit; text-underline-offset: 6px; }
 
 .deck { --cw: min(340px, 28vw); --p0: translateX(0) scale(1); --p1: translateX(34%) scale(.86); --p2: translateX(60%) scale(.73);
   position: relative; z-index: 6; width: calc(var(--cw) * 1.47); aspect-ratio: 1.47 / 1.3333; touch-action: pan-y; }
@@ -1330,9 +1310,87 @@ main { position: relative; }
 .deck-wrap .arrow:hover { background-color: #9276df; }
 
 /* linhas de luz um pouco mais discretas */
-.trails { opacity: .8; }
+.trails { opacity: .6; }
 
 /* celular: o desfoque do header é recalculado a cada quadro da animação */
 @media (max-width: 767px) {
   .topbar, .topbar.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(40, 37, 52, .92); }
+}
+
+/* intro: "role para explorar" centralizado, seta embaixo */
+.intro-bottom-line { justify-content: center; }
+.intro-scroll-track { position: absolute; top: -1px; left: 0; width: 100%; max-width: none; height: 1px; background: none; }
+.intro-scroll-hint { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.intro-scroll-hint b { margin: 0; animation: seta 1.8s ease-in-out infinite; }
+@keyframes seta { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(5px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .intro-scroll-hint b { animation: none; } }
+
+/* espaços sem os títulos de capítulo */
+.about-grid { margin-top: 0; }
+.projects h2 { margin-top: 0; white-space: nowrap; font-size: clamp(28px, 8.2vw, 72px); }
+.work { margin-bottom: 0; }
+.work-item h3 { margin-top: 0; }
+.work-item .contact-button { margin-top: 0; }
+/* folga entre o botão da intro e a linha de baixo */
+@media (max-width: 767px), (max-aspect-ratio: 5/4) { .intro-copy { bottom: 96px; } }
+.work-item .contact-button { text-shadow: none; }
+
+/* painel do descritivo dos projetos: cantos iluminados + sombra para leitura */
+.work-text { isolation: isolate; padding: 40px 30px; text-shadow: none; }
+.work-text::before, .work-text::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 64px 20px; pointer-events: none; }
+.work-text::before {
+  background: radial-gradient(120% 90% at 0 0, rgba(91,52,190,.28), transparent 55%), rgba(10,8,22,.88);
+  box-shadow: inset 16px 16px 34px -22px rgba(167,139,250,.9), inset -18px -10px 36px -24px rgba(124,77,255,.9),
+    0 34px 50px -8px rgba(0,0,0,.85), 0 0 44px rgba(10,8,22,.9);
+}
+/* fio de luz só nos cantos */
+.work-text::after {
+  padding: 1.5px;
+  background: linear-gradient(135deg, #b39bff 0, rgba(139,92,246,.35) 18%, transparent 36%, transparent 68%, rgba(139,92,246,.4) 85%, #8b5cf6 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.work-item::before { content: ""; display: block; width: 52px; height: 3px; border-radius: 3px; background: #8b5cf6; margin-bottom: 18px; }
+.work-item h3 { font-size: clamp(30px, 3.2vw, 52px); }
+.work-item p { color: #c9c7d8; }
+
+@media (min-width: 1024px) { .deck { --cw: min(700px, 35vw); } }
+/* tablet: descritivo em cima, cards embaixo, para o texto não ficar espremido */
+@media (max-width: 1023px) {
+  .work { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .deck-wrap { justify-content: center; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .deck { --cw: min(340px, 40vw); } }
+@media (max-width: 767px) { .work-text { padding: 30px 22px; border-radius: 44px 16px; }
+  .work-text::before, .work-text::after { border-radius: 44px 16px; } }
+
+/* imagem primeiro, descritivo embaixo */
+.work { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.deck-wrap { order: -1; justify-content: center; }
+.work-text { justify-self: center; width: min(100%, 760px); }
+.work-item { max-width: none; }
+@media (min-width: 1024px) { .deck { --cw: min(700px, 55vw, 80vh); } }
+
+/* efeito do descritivo bem sutil */
+.work-text::before { background: rgba(10,8,22,.84);
+  box-shadow: inset 12px 12px 30px -24px rgba(167,139,250,.3), inset -12px -8px 30px -26px rgba(124,77,255,.25),
+    0 24px 40px -12px rgba(0,0,0,.7); }
+.work-text::after { padding: 1px; background: linear-gradient(135deg, rgba(179,155,255,.32), transparent 28%, transparent 74%, rgba(139,92,246,.26)); }
+
+/* Contato sobe por cima dos Projetos, ocupando 40% da tela */
+.projects { min-height: 100svh; }
+.projects-head, .work { position: relative; z-index: 6; }
+.contact { z-index: 7; min-height: 40svh; padding: 26px 6vw 16px; display: flex; flex-direction: column; justify-content: center;
+  border-radius: 28px 28px 0 0; box-shadow: 0 -24px 50px rgba(0,0,0,.65); }
+.contact h2 { margin: 0 0 10px; font-size: clamp(28px, min(4.4vw, 6.4svh), 56px); }
+.contact > p { margin: 0; line-height: 1.55; }
+.contact-button.contact-button { align-self: flex-start; }
+.contact > .contact-button { margin-top: 14px; padding-top: 12px; padding-bottom: 12px; }
+.contact footer { margin-top: 20px; padding-top: 12px; }
+@media (min-width: 1024px) {
+  .contact { display: grid; grid-template-columns: 1.2fr 1fr; align-content: center; align-items: center; column-gap: 5vw; }
+  .contact h2 { grid-row: span 2; }
+  .contact > .contact-button { justify-self: start; }
+  .contact footer { grid-column: 1 / -1; }
 }

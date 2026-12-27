@@ -552,6 +552,7 @@ const AboutAndProjects = {
         },
       });
     }
+
   },
 };
 
@@ -633,3 +634,31 @@ function initPortfolio() {
 window.ScrollTrigger?.config({ ignoreMobileResize: true });
 
 document.addEventListener('DOMContentLoaded', initPortfolio);
+
+/* Transição: os Projetos ficam parados e desfocam enquanto o Contato sobe por cima */
+(() => {
+  const projects = document.querySelector('.projects');
+  const contact = document.querySelector('.contact');
+  if (!projects || !contact || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const update = () => {
+    // quantos pixels o Contato já avançou sobre os Projetos
+    const shift = Math.max(0, Math.min(contact.offsetHeight, innerHeight - projects.getBoundingClientRect().bottom));
+    // completa quando o Contato chega a 40% da tela (ou à altura dele, se for menor)
+    const p = Math.min(1, shift / Math.min(contact.offsetHeight, innerHeight * 0.4));
+    const k = p * p; // suave no começo, mais forte no final
+
+    document.querySelectorAll('.projects-head, .work, .trails').forEach((el) => {
+      el.style.translate = shift ? `0 ${shift}px` : '';
+      el.dataset.shift = shift;
+    });
+    document.querySelectorAll('.projects-head, .work').forEach((el) => {
+      el.style.filter = k ? `blur(${(k * 12).toFixed(1)}px) brightness(${1 - k * 0.3})` : '';
+    });
+    // as linhas só esmaecem: desfocar uma camada animada pesaria no celular
+    document.querySelectorAll('.trails > *').forEach((el) => { el.style.opacity = k ? 1 - k * 0.8 : ''; });
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  addEventListener('load', update);
+})();

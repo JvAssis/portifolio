@@ -133,7 +133,7 @@
     last = now;
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const W = main.offsetWidth, H = Math.min(height, innerHeight + 300);
-    const seen = -main.getBoundingClientRect().top;
+    const seen = -main.getBoundingClientRect().top - Number(box.dataset.shift || 0);
     if (!height || seen > height) return;
     const top = Math.max(0, Math.min(seen - 150, height - H));
     const key = `${W}x${H}x${dpr}`;
