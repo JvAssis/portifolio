@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // não deixa o navegador restaurar a posição antiga da rolagem
+    history.scrollRestoration = 'manual';
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) {
+      history.replaceState(null, '', location.pathname + location.search); // tira o #secao
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>João Vitor — Web Designer &amp; Developer</title>
+  <meta name="description" content="Criação de sites e experiências digitais sob medida para marcas e negócios.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Pré-carregamento das 4 camadas da cena principal -->
+  <link rel="preload" as="image" href="assets/background_optmized.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/person_optmized.webp">
+  <link rel="preload" as="image" href="assets/computer_optmized.webp">
+  <link rel="preload" as="image" href="assets/elements_optmized.webp">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">JV<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="top-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         SEÇÃO 1 — INTRO COM CENA EM CAMADAS (PARALLAX + SCROLL STORYTELLING)
+         Estrutura: INTRO > SCENE > BACKGROUND | PERSON | COMPUTER | ELEMENTS
+    ================================================================== -->
+    <section class="intro" id="inicio" aria-label="Introdução">
+      <div class="intro-scene" aria-hidden="true">
+        <!-- Camada 1: Fundo do ambiente -->
+        <div class="scene-layer scene-layer--background" data-layer="background">
+          <div class="scene-layer-ambient">
+            <img
+              src="assets/background_optmized.webp"
+              alt=""
+              width="1980"
+              height="1114"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
+
+        <!-- Variação sutil de iluminação ambiente -->
+        <div class="scene-light"></div>
+
+        <!-- Camada 2: Fotografia do desenvolvedor -->
+        <div class="scene-layer scene-layer--person" data-layer="person">
+          <div class="scene-layer-ambient">
+            <img
+              src="assets/person_optmized.webp"
+              alt="João Vitor sentado em seu ambiente de trabalho"
+              width="1980"
+              height="1114"
+              decoding="async"
+            >
+          </div>
+        </div>
+
+        <!-- Camada 3: Computador (monitor, teclado e mouse) -->
+        <div class="scene-layer scene-layer--computer" data-layer="computer">
+          <div class="scene-layer-ambient">
+            <img
+              src="assets/computer_optmized.webp"
+              alt=""
+              width="1980"
+              height="1114"
+              decoding="async"
+            >
+          </div>
+        </div>
+
+        <!-- Camada 4: Elementos gráficos flutuantes -->
+        <div class="scene-layer scene-layer--elements" data-layer="elements">
+          <div class="scene-layer-ambient">
+            <img
+              src="assets/elements_optmized.webp"
+              alt=""
+              width="1980"
+              height="1114"
+              decoding="async"
+            >
+          </div>
+        </div>
+
+        <!-- Gradientes de legibilidade e transição contínua para o Sobre -->
+        <div class="scene-scrim"></div>
+        <div class="scene-fade-out"></div>
+      </div>
+
+      <!-- Conteúdo textual sobreposto com leitura limpa -->
+      <div class="intro-copy">
+        <div class="eyebrow"><i></i> DESENVOLVIMENTO WEB &amp; DESIGN</div>
+        <h1>Ideias que ganham<br><em>forma na web.</em></h1>
+        <p>Crio sites e experiências digitais que aproximam marcas das pessoas com profundidade, clareza e desempenho.</p>
+        <div class="intro-actions">
+          <a class="round-link" href="#sobre">Conheça meu trabalho <span aria-hidden="true">↓</span></a>
+          <span class="intro-meta-inline">PORTFÓLIO 2026</span>
+        </div>
+      </div>
+
+      <!-- Linha inferior com indicador de progresso do scroll -->
+      <div class="intro-bottom-line">
+        <span>CRIATIVIDADE + TECNOLOGIA</span>
+        <div class="intro-scroll-track" aria-hidden="true">
+          <i class="intro-scroll-bar"></i>
+        </div>
+        <span class="intro-scroll-hint">ROLE PARA EXPLORAR <b aria-hidden="true">↓</b></span>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEÇÃO 2 — SOBRE (DUAS COLUNAS + NOTEBOOK EM PERSPECTIVA + CACHOEIRA)
+    ================================================================== -->
+    <section class="about" id="sobre">
+      <div class="section-kicker">
+        <span>01 — SOBRE</span>
+        <span>UM POUCO SOBRE O PROCESSO</span>
+      </div>
+
+      <div class="about-grid">
+        <!-- Coluna esquerda: texto sobre João e forma de trabalhar -->
+        <div class="about-copy">
+          <h2>Do conceito<br>à <em>experiência.</em></h2>
+          <p class="about-lead">
+            Transformo ideias em experiências digitais funcionais, bonitas e pensadas sob medida para cada negócio.
+          </p>
+          <p class="about-body">
+            Cada projeto começa entendendo o que a marca precisa comunicar. Da estrutura visual à animação final, o foco é entregar um site rápido, claro e memorável em qualquer tela.
+          </p>
+
+          <ul class="about-pillars">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Identidade visual própria</strong>
+                <p>Layouts pensados para destacar a personalidade de cada marca.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Movimento com propósito</strong>
+                <p>Animações fluidas que conduzem a leitura sem pesar no desempenho.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Experiência responsiva</strong>
+                <p>Estrutura otimizada para desktop, tablet e celular.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna direita: notebook em perspectiva levemente inclinado para baixo -->
+        <div class="about-visual">
+          <div class="laptop-stage">
+            <div class="laptop-halo" aria-hidden="true"></div>
+            <div class="laptop-rig">
+              <img class="laptop-photo" src="assets/notebook.webp" width="1200" height="983" alt="Notebook exibindo um site">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-foot">
+        <span>DESIGN COM INTENÇÃO</span>
+        <span>TECNOLOGIA A SERVIÇO DE PESSOAS</span>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEÇÃO 3 — PROJETOS
+    ================================================================== -->
+    <section class="projects" id="projetos">
+      <div class="section-kicker">
+        <span>02 — PROJETOS</span>
+        <span>TRABALHOS SELECIONADOS</span>
+      </div>
+      <div class="projects-head">
+        <h2>Feito para<br><em>ser visto.</em></h2>
+      </div>
+      <div class="work">
+        <div class="work-text" aria-live="polite">
+          <div class="work-item">
+            <span>01 / INSTITUCIONAL</span>
+            <h3>Gallo Porto Seguro</h3>
+            <p>Uma presença digital que valoriza identidade, gastronomia e experiência.</p>
+            <a href="#contato">Ver projeto ↗</a>
+          </div>
+          <div class="work-item">
+            <span>02 / LANDING PAGE</span>
+            <h3>Berg Food</h3>
+            <p>Uma página direta e visual para apresentar produtos e incentivar pedidos.</p>
+            <a href="#contato">Ver projeto ↗</a>
+          </div>
+          <div class="work-item">
+            <span>03 / PÁGINA DE CONVERSÃO</span>
+            <h3>Gallo Buffet</h3>
+            <p>Uma apresentação elegante para transformar interesse em contato.</p>
+            <a href="#contato">Ver projeto ↗</a>
+          </div>
+        </div>
+        <div class="deck-wrap">
+        <button class="arrow prev" type="button" aria-label="Projeto anterior">←</button>
+        <div class="deck">
+          <!-- foto horizontal (16:10): assets/projetos/gallo-porto-seguro.jpg | logo: assets/projetos/gallo-porto-seguro-logo.png -->
+          <article class="deck-card gallo-porto-seguro" style="--foto:url('assets/projetos/gallo-porto-seguro.jpg');--foto-mobile:url('assets/projetos/gallo-porto-seguro-mobile.jpg')">
+            <div class="card-id">
+              <span class="card-logo">GP<img src="assets/projetos/gallo-porto-seguro-logo.png" alt="" onerror="this.remove()"></span>
+              <strong>Gallo Porto Seguro</strong>
+            </div>
+            <p>Gastronomia com identidade</p>
+          </article>
+          <!-- foto horizontal (16:10): assets/projetos/berg-food.jpg | logo: assets/projetos/berg-food-logo.png -->
+          <article class="deck-card berg-food" style="--foto:url('assets/projetos/berg-food.jpg');--foto-mobile:url('assets/projetos/berg-food-mobile.jpg')">
+            <div class="card-id">
+              <span class="card-logo">BF<img src="assets/projetos/berg-food-logo.png" alt="" onerror="this.remove()"></span>
+              <strong>Berg Food</strong>
+            </div>
+            <p>Produtos que pedem um clique</p>
+          </article>
+          <!-- foto horizontal (16:10): assets/projetos/gallo-buffet.jpg | logo: assets/projetos/gallo-buffet-logo.png -->
+          <article class="deck-card gallo-buffet" style="--foto:url('assets/projetos/gallo-buffet.jpg');--foto-mobile:url('assets/projetos/gallo-buffet-mobile.jpg')">
+            <div class="card-id">
+              <span class="card-logo">GB<img src="assets/projetos/gallo-buffet-logo.png" alt="" onerror="this.remove()"></span>
+              <strong>Gallo Buffet</strong>
+            </div>
+            <p>Eventos à mesa</p>
+          </article>
+        </div>
+        <button class="arrow next" type="button" aria-label="Próximo projeto">→</button>
+        </div>
+      </div>
+      <div class="carousel-footer">
+        <span class="counter">01 <i>/ 03</i></span>
+        <span>USE AS SETAS PARA EXPLORAR</span>
+        <div class="progress"><i></i></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEÇÃO 4 — CONTATO
+    ================================================================== -->
+    <section class="contact" id="contato">
+      <div class="section-kicker">
+        <span>03 — CONTATO</span>
+        <span>SEU PRÓXIMO PROJETO COMEÇA AQUI</span>
+      </div>
+      <h2>Vamos criar algo<br><em>que faça sentido?</em></h2>
+      <p>Tem uma ideia ou precisa apresentar melhor seu negócio na internet? Vamos conversar.</p>
+      <a class="contact-button" href="https://wa.me/" target="_blank" rel="noreferrer">
+        Fale comigo pelo WhatsApp <span aria-hidden="true">↗</span>
+      </a>
+      <div class="contact-orbit" aria-hidden="true"></div>
+      <footer>
+        <span>© 2026 JOÃO VITOR</span>
+        <span>DESENVOLVIMENTO WEB INDEPENDENTE</span>
+        <a href="#inicio">VOLTAR AO TOPO ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script src="trails.js"></script>
+</body>
+</html>

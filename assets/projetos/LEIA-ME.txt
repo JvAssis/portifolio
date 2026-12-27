@@ -1,0 +1,11 @@
+Coloque aqui as imagens dos cards.
+
+Computador e tablet (prints horizontais 16:10, ex.: 1600x1000):
+gallo-porto-seguro.jpg, berg-food.jpg, gallo-buffet.jpg
+
+Celular, até 767px (prints verticais 9:16, ex.: 1080x1920):
+gallo-porto-seguro-mobile.jpg, berg-food-mobile.jpg, gallo-buffet-mobile.jpg
+Sem eles, o card do celular usa o centro da imagem de computador.
+
+Logos (quadradas):
+gallo-porto-seguro-logo.png, berg-food-logo.png, gallo-buffet-logo.png
