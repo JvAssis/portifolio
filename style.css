@@ -1394,3 +1394,23 @@ main { position: relative; }
   .contact > .contact-button { justify-self: start; }
   .contact footer { grid-column: 1 / -1; }
 }
+
+/* Contato como painel que sobe sozinho */
+.painel .contact { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 100svh; overflow-y: auto;
+  transform: translateY(105%); visibility: hidden;
+  transition: transform .65s cubic-bezier(.22,.8,.25,1), visibility 0s .65s; }
+.painel.contato-aberto .contact { transform: none; visibility: visible; transition: transform .65s cubic-bezier(.22,.8,.25,1); }
+/* desfoque: suave no começo, forte no final */
+.projects-head, .work, .trails > * { transition: filter .65s cubic-bezier(.55,0,.85,.4), opacity .65s cubic-bezier(.55,0,.85,.4); }
+.contato-aberto .projects-head, .contato-aberto .work { filter: blur(12px) brightness(.7); }
+.contato-aberto .trails > * { opacity: .2; }
+.call-contact { display: block; margin: 40px auto 0; position: relative; z-index: 6; cursor: pointer;
+  background: none; border: 0; padding: 12px 20px; color: #c2b6ea; font: 500 13px "DM Sans", sans-serif; }
+.projects { padding-bottom: 28px; }
+
+/* descritivo com a mesma largura de uma seta até a outra */
+@media (min-width: 1024px) {
+  .work { --cw: min(700px, 55vw, 80vh); }
+  .work .deck { --cw: inherit; }
+  .work-text { width: calc(var(--cw) * 1.28 + 128px); }
+}

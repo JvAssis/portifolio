@@ -635,30 +635,68 @@ window.ScrollTrigger?.config({ ignoreMobileResize: true });
 
 document.addEventListener('DOMContentLoaded', initPortfolio);
 
-/* Transição: os Projetos ficam parados e desfocam enquanto o Contato sobe por cima */
+/* Contato como painel: a rolagem termina nos Projetos e um NOVO gesto chama o Contato.
+   Nada é reposicionado durante a rolagem, por isso não treme no celular. */
 (() => {
-  const projects = document.querySelector('.projects');
+  const main = document.querySelector('main');
   const contact = document.querySelector('.contact');
-  if (!projects || !contact || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const projects = document.querySelector('.projects');
+  if (!main || !contact || !projects) return;
 
-  const update = () => {
-    // quantos pixels o Contato já avançou sobre os Projetos
-    const shift = Math.max(0, Math.min(contact.offsetHeight, innerHeight - projects.getBoundingClientRect().bottom));
-    // completa quando o Contato chega a 40% da tela (ou à altura dele, se for menor)
-    const p = Math.min(1, shift / Math.min(contact.offsetHeight, innerHeight * 0.4));
-    const k = p * p; // suave no começo, mais forte no final
+  const call = document.createElement('button');
+  call.type = 'button';
+  call.className = 'call-contact';
+  call.textContent = 'Contato ↑';
+  projects.appendChild(call);
+  main.classList.add('painel');
 
-    document.querySelectorAll('.projects-head, .work, .trails').forEach((el) => {
-      el.style.translate = shift ? `0 ${shift}px` : '';
-      el.dataset.shift = shift;
-    });
-    document.querySelectorAll('.projects-head, .work').forEach((el) => {
-      el.style.filter = k ? `blur(${(k * 12).toFixed(1)}px) brightness(${1 - k * 0.3})` : '';
-    });
-    // as linhas só esmaecem: desfocar uma camada animada pesaria no celular
-    document.querySelectorAll('.trails > *').forEach((el) => { el.style.opacity = k ? 1 - k * 0.8 : ''; });
+  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 8;
+  const isOpen = () => main.classList.contains('contato-aberto');
+  const open = (v) => main.classList.toggle('contato-aberto', v);
+  let wanted = false; // clicou num link de contato e ainda está rolando até o fim
+
+  const goContact = () => {
+    if (atEnd()) return open(true);
+    wanted = true;
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
   };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  addEventListener('load', update);
+  call.addEventListener('click', goContact);
+  addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    if (link.hash === '#contato') { e.preventDefault(); goContact(); }
+    else { wanted = false; open(false); }
+  });
+  addEventListener('load', () => { if (location.hash === '#contato') goContact(); });
+
+  addEventListener('scroll', () => {
+    if (wanted && atEnd()) { wanted = false; open(true); }
+    else if (isOpen() && !atEnd()) open(false);
+  }, { passive: true });
+
+  // toque: só vale se o dedo encostou quando a página JÁ estava no fim
+  let y0 = 0, readyTouch = false;
+  addEventListener('touchstart', (e) => { wanted = false; y0 = e.touches[0].clientY; readyTouch = atEnd(); }, { passive: true });
+  addEventListener('touchend', (e) => {
+    const dy = e.changedTouches[0].clientY - y0;
+    if (dy < -40 && readyTouch) open(true);
+    if (dy > 40) open(false);
+  }, { passive: true });
+
+  // mouse/trackpad: a inércia do mesmo gesto não conta, precisa de uma pausa
+  let last = 0, readyWheel = false, sum = 0;
+  addEventListener('wheel', (e) => {
+    const now = performance.now();
+    if (now - last > 220) { readyWheel = atEnd(); sum = 0; }
+    last = now;
+    wanted = false;
+    sum += e.deltaY;
+    if (sum > 40 && readyWheel) open(true);
+    if (e.deltaY < 0) open(false);
+  }, { passive: true });
+
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.key === 'ArrowUp' || e.key === 'PageUp') open(false);
+    else if (!e.repeat && atEnd() && (e.key === 'ArrowDown' || e.key === 'PageDown')) open(true);
+  });
 })();
