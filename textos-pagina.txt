@@ -1,0 +1,105 @@
+============================================================
+TEXTOS DA PÁGINA — PORTFÓLIO JOÃO VITOR
+Fonte: index.html (texto visível + textos ocultos do modal)
+============================================================
+
+------------------------------------------------------------
+NAVEGADOR / SEO
+------------------------------------------------------------
+Title: João Vitor — Web Designer & Developer
+Meta description: Criação de sites e experiências digitais sob medida para marcas e negócios.
+
+------------------------------------------------------------
+CABEÇALHO
+------------------------------------------------------------
+Marca: JV.
+Menu: Sobre | Projetos | Contato
+Botão: Vamos conversar ↗
+
+------------------------------------------------------------
+SEÇÃO 1 — INTRO (INÍCIO)
+------------------------------------------------------------
+Título: Ideias que ganham forma na web.
+
+Texto: Crio sites e experiências digitais que aproximam marcas das pessoas com profundidade, clareza e desempenho.
+
+Botão: Entre em contato ↗
+
+Indicador de scroll: ROLE PARA EXPLORAR ↓
+
+Texto alternativo da imagem: João Vitor sentado em seu ambiente de trabalho
+
+------------------------------------------------------------
+SEÇÃO 2 — SOBRE
+------------------------------------------------------------
+Título: Do conceito à experiência.
+
+Destaque: Transformo ideias em experiências digitais funcionais, bonitas e pensadas sob medida para cada negócio.
+
+Parágrafo: Cada projeto começa entendendo o que a marca precisa comunicar. Da estrutura visual à animação final, o foco é entregar um site rápido, claro e memorável em qualquer tela.
+
+01 — Identidade visual própria
+Layouts pensados para destacar a personalidade de cada marca.
+
+02 — Movimento com propósito
+Animações fluidas que conduzem a leitura sem pesar no desempenho.
+
+03 — Experiência responsiva
+Estrutura otimizada para desktop, tablet e celular.
+
+Texto alternativo da imagem: Notebook exibindo um site
+
+------------------------------------------------------------
+SEÇÃO 3 — PROJETOS
+------------------------------------------------------------
+Título: Feito para ser visto.
+
+PROJETO 1
+Sigla: GP
+Nome: Gallo Porto Seguro
+Descrição: Uma presença digital que valoriza identidade, gastronomia e experiência.
+Texto do modal (oculto no HTML): Descreva aqui o desafio do Gallo Porto Seguro, como o site foi construído e o que ele resolve.
+Botões: Ver projeto ↗ | Conhecer mais
+
+PROJETO 2
+Sigla: CD
+Nome: Casa Dendê
+Descrição: Um site pensado para apresentar a marca com identidade e clareza.
+Texto do modal (oculto no HTML): Descreva aqui o desafio da Casa Dendê, como o site foi construído e o que ele resolve.
+Botões: Ver projeto ↗ | Conhecer mais
+
+PROJETO 3
+Sigla: GE
+Nome: Gallo Esquina
+Descrição: Uma página visual e direta para aproximar clientes da marca.
+Texto do modal (oculto no HTML): Descreva aqui o desafio do Gallo Esquina, como o site foi construído e o que ele resolve.
+Botões: Ver projeto ↗ | Conhecer mais
+
+Acessibilidade / navegação do carrossel:
+- Projeto anterior
+- Próximo projeto
+
+------------------------------------------------------------
+SEÇÃO 4 — CONTATO
+------------------------------------------------------------
+Título: Vamos criar algo que faça sentido?
+
+Texto: Tem uma ideia ou precisa apresentar melhor seu negócio na internet? Vamos conversar.
+
+Botão: Fale comigo pelo WhatsApp ↗
+
+------------------------------------------------------------
+RODAPÉ
+------------------------------------------------------------
+© 2026 JOÃO VITOR
+DESENVOLVIMENTO WEB INDEPENDENTE
+VOLTAR AO TOPO ↑
+
+------------------------------------------------------------
+TEXTOS DE ACESSIBILIDADE (aria-label dos botões do modal)
+------------------------------------------------------------
+- Projeto anterior
+- Próximo projeto
+- Fechar
+- Imagem anterior
+- Próxima imagem

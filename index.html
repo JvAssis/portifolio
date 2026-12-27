@@ -5,6 +5,13 @@
   <script>
     // não deixa o navegador restaurar a posição antiga da rolagem
     history.scrollRestoration = 'manual';
+    // modo leve para aparelhos fracos (teste com ?leve=1 ou ?leve=0)
+    (() => {
+      const q = new URLSearchParams(location.search).get('leve');
+      const apple = /iP(hone|ad|od)/.test(navigator.userAgent);
+      const fraco = (navigator.deviceMemory || 8) <= 4 || (!apple && (navigator.hardwareConcurrency || 8) <= 4);
+      if (q === '1' || (q !== '0' && fraco)) document.documentElement.classList.add('leve');
+    })();
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) {
       history.replaceState(null, '', location.pathname + location.search); // tira o #secao
     }
@@ -18,10 +25,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Pré-carregamento das 4 camadas da cena principal -->
-  <link rel="preload" as="image" href="assets/background_optmized.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/person_optmized.webp">
-  <link rel="preload" as="image" href="assets/computer_optmized.webp">
-  <link rel="preload" as="image" href="assets/elements_optmized.webp">
+  <link rel="preload" as="image" href="assets/background_mobile.webp" media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/background_optmized.webp" media="not all and (max-width: 767px), (min-resolution: 2.26dppx)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/person_mobile.webp" media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)">
+  <link rel="preload" as="image" href="assets/person_optmized.webp" media="not all and (max-width: 767px), (min-resolution: 2.26dppx)">
+  <link rel="preload" as="image" href="assets/computer_mobile.webp" media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)">
+  <link rel="preload" as="image" href="assets/computer_optmized.webp" media="not all and (max-width: 767px), (min-resolution: 2.26dppx)">
+  <link rel="preload" as="image" href="assets/elements_mobile.webp" media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)">
+  <link rel="preload" as="image" href="assets/elements_optmized.webp" media="not all and (max-width: 767px), (min-resolution: 2.26dppx)">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -46,14 +57,14 @@
         <!-- Camada 1: Fundo do ambiente -->
         <div class="scene-layer scene-layer--background" data-layer="background">
           <div class="scene-layer-ambient">
-            <img
+            <picture><source media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)" srcset="assets/background_mobile.webp"><img
               src="assets/background_optmized.webp"
               alt=""
               width="1980"
               height="1114"
               decoding="async"
               fetchpriority="high"
-            >
+            ></picture>
           </div>
         </div>
 
@@ -63,39 +74,39 @@
         <!-- Camada 2: Fotografia do desenvolvedor -->
         <div class="scene-layer scene-layer--person" data-layer="person">
           <div class="scene-layer-ambient">
-            <img
+            <picture><source media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)" srcset="assets/person_mobile.webp"><img
               src="assets/person_optmized.webp"
               alt="João Vitor sentado em seu ambiente de trabalho"
               width="1980"
               height="1114"
               decoding="async"
-            >
+            ></picture>
           </div>
         </div>
 
         <!-- Camada 3: Computador (monitor, teclado e mouse) -->
         <div class="scene-layer scene-layer--computer" data-layer="computer">
           <div class="scene-layer-ambient">
-            <img
+            <picture><source media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)" srcset="assets/computer_mobile.webp"><img
               src="assets/computer_optmized.webp"
               alt=""
               width="1980"
               height="1114"
               decoding="async"
-            >
+            ></picture>
           </div>
         </div>
 
         <!-- Camada 4: Elementos gráficos flutuantes -->
         <div class="scene-layer scene-layer--elements" data-layer="elements">
           <div class="scene-layer-ambient">
-            <img
+            <picture><source media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)" srcset="assets/elements_mobile.webp"><img
               src="assets/elements_optmized.webp"
               alt=""
               width="1980"
               height="1114"
               decoding="async"
-            >
+            ></picture>
           </div>
         </div>
 

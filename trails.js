@@ -12,8 +12,31 @@
   box.className = 'trails';
   box.setAttribute('aria-hidden', 'true');
   const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  box.append(svg, canvas);
+  const ctx = canvas.getContext('2d'); // pulsos de luz
+  const letters = document.createElement('canvas'); // letras, redesenhadas bem menos vezes
+  const lctx = letters.getContext('2d');
+  box.append(svg, letters, canvas);
+  const root = document.documentElement;
+  const LEVE = root.classList.contains('leve');
+  const touch = matchMedia('(pointer: coarse)').matches;
+  // cada letra é desenhada uma vez e depois só copiada
+  const glyphs = new Map();
+  const glyph = (ch, dpr) => {
+    let g = glyphs.get(ch + dpr);
+    if (!g) {
+      g = document.createElement('canvas');
+      g.width = g.height = Math.ceil(16 * dpr);
+      const c = g.getContext('2d');
+      c.scale(dpr, dpr); c.font = '8px monospace'; c.fillStyle = 'rgba(194,182,234,.5)';
+      c.fillText(ch, 4, 11);
+      glyphs.set(ch + dpr, g);
+    }
+    return g;
+  };
+  // não desenha enquanto a página rola (telas de toque) nem com o Contato por cima
+  let busy = 0, lastText = 0, drawnTop = -1;
+  if (touch || LEVE) addEventListener('scroll', () => { busy = performance.now() + 150; }, { passive: true });
+  const covered = () => main.closest('.contato-aberto') || document.querySelector('.contact-sheet.open');
   main.appendChild(box);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pulses = [], texts = [], height = 0;
@@ -132,7 +155,8 @@
   function frame(now) {
     raf = 0;
     if (!still) play();
-    if (!still && now - last < 32) return; // ~30 quadros por segundo bastam para este efeito
+    if (!still && (now < busy || covered())) return;
+    if (!still && now - last < (LEVE ? 50 : 32)) return; // pulsos: 30 quadros por segundo (20 no modo leve)
     last = now;
     const dpr = Math.min(devicePixelRatio || 1, innerWidth < 768 ? 1.25 : 1.5);
     // a barra do navegador muda innerHeight; o canvas só cresce, não é recriado a cada vez
@@ -146,6 +170,9 @@
       size = key;
       canvas.width = W * dpr; canvas.height = H * dpr;
       canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+      letters.width = canvas.width; letters.height = canvas.height;
+      letters.style.width = `${W}px`; letters.style.height = `${H}px`;
+      drawnTop = -1;
     }
     canvas.style.top = `${top}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, -top * dpr);
@@ -166,10 +193,14 @@
       ctx.strokeStyle = '#f3f3f6'; ctx.lineWidth = 2; ctx.stroke();
     });
 
-    // letras passando
-    ctx.font = '8px monospace';
-    ctx.fillStyle = 'rgba(194,182,234,.5)';
-    const step = ctx.measureText('a').width;
+    // letras passando: ~12 quadros por segundo (8 no modo leve), ou na hora se a área mudou
+    if (top === drawnTop && now - lastText < (LEVE ? 125 : 80)) return;
+    lastText = now; drawnTop = top;
+    letters.style.top = `${top}px`;
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(0, 0, letters.width, letters.height);
+    lctx.font = '8px monospace';
+    const step = lctx.measureText('a').width;
     texts.forEach(({ line, start, text }) => {
       const from = (start + ((t / 14) % 1) * 0.3) * line.len;
       for (let c = 0; c < text.length; c++) {
@@ -177,9 +208,9 @@
         if (s > line.len) break;
         const [x, y, dx, dy] = line.at(s);
         if (text[c] === ' ' || !visible(y)) continue;
-        const a = Math.atan2(dy, dx), cos = Math.cos(a) * dpr, sin = Math.sin(a) * dpr;
-        ctx.setTransform(cos, sin, -sin, cos, x * dpr, (y - top) * dpr);
-        ctx.fillText(text[c], 0, -3);
+        const a = Math.atan2(dy, dx), cos = Math.cos(a), sin = Math.sin(a);
+        lctx.setTransform(cos, sin, -sin, cos, x * dpr, (y - top) * dpr);
+        lctx.drawImage(glyph(text[c], dpr), -4 * dpr, -14 * dpr);
       }
     });
   }

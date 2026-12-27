@@ -9,6 +9,10 @@
      6. AboutAndProjects — Notebook, cachoeira de código e carrossel
    ===================================================================== */
 
+const LEVE = document.documentElement.classList.contains('leve');
+// celular em pé ou deitado
+const CELULAR = '(max-width: 767px), (max-height: 500px) and (pointer: coarse) and (max-width: 1023px)';
+
 const SCENE_CONFIG = {
   // Escala inicial de segurança (> 1) para evitar bordas vazias durante o parallax
   baseScale: {
@@ -156,13 +160,14 @@ const IntroEntrance = {
    ===================================================================== */
 const AmbientMotion = {
   start(refs) {
+    if (LEVE) return () => {};
     const tweens = [];
     const bgInner = refs.bg?.querySelector('.scene-layer-ambient');
     const personInner = refs.person?.querySelector('.scene-layer-ambient');
     const computerInner = refs.computer?.querySelector('.scene-layer-ambient');
     const elementsInner = refs.elements?.querySelector('.scene-layer-ambient');
 
-    const phone = matchMedia('(max-width: 767px)').matches;
+    const phone = matchMedia(CELULAR).matches;
 
     if (bgInner && !phone) {
       tweens.push(
@@ -429,7 +434,7 @@ const AboutAndProjects = {
 
         // guarda onde o card está agora, mesmo no meio de um movimento
         const cs = getComputedStyle(card);
-        const from = { transform: cs.transform, opacity: cs.opacity, filter: cs.filter, zIndex: cs.zIndex };
+        const from = { transform: cs.transform, opacity: cs.opacity, zIndex: cs.zIndex };
         card.getAnimations().forEach((anim) => anim.cancel());
 
         card.classList.remove('active', 'next-card', 'last-card');
@@ -437,10 +442,10 @@ const AboutAndProjects = {
         if (!step || still.matches) return;
 
         const end = getComputedStyle(card);
-        const to = { transform: end.transform, opacity: end.opacity, filter: end.filter, zIndex: end.zIndex };
-        const out = { transform: 'translateX(-65%) scale(.94)', opacity: 0, filter: 'none', zIndex: 4 };
+        const to = { transform: end.transform, opacity: end.opacity, zIndex: end.zIndex };
+        const out = { transform: 'translateX(-65%) scale(.94)', opacity: 0, zIndex: 4 };
         // mesma posição do último card definida no CSS (muda conforme a tela)
-        const hidden = { transform: getComputedStyle(deck).getPropertyValue('--p2').trim(), opacity: 0, filter: 'brightness(.35)', zIndex: 1 };
+        const hidden = { transform: getComputedStyle(deck).getPropertyValue('--p2').trim(), opacity: 0, zIndex: 1 };
         from.zIndex = Number(from.zIndex);
         to.zIndex = Number(to.zIndex);
 
@@ -512,7 +517,7 @@ const AboutAndProjects = {
     if (refs.laptopRig) {
       // notebook e linhas (.trails, criado em trails.js) surgem juntos
       const reveal = () => ({ trigger: '.about-visual', start: 'top 84%', end: 'top 32%', scrub: 0.9 });
-      const phone = matchMedia('(max-width: 767px)').matches;
+      const phone = matchMedia(CELULAR).matches;
       gsap.from(refs.laptopRig, { y: 70, opacity: 0, scale: 0.94, scrollTrigger: reveal() });
       gsap.from('.trails', { opacity: 0, ...(phone ? {} : { y: 70, scale: 0.94 }), scrollTrigger: reveal() });
     }
@@ -535,7 +540,7 @@ function initPortfolio() {
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.clearScrollMemory('manual'); // o ScrollTrigger também guarda a posição
-  AutoAdvance.init();
+  if (!LEVE) AutoAdvance.init();
 
   const mm = gsap.matchMedia();
 
@@ -564,7 +569,7 @@ function initPortfolio() {
   });
 
   // Tablet (768px – 1023px)
-  mm.add('(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(min-width: 768px) and (max-width: 1023px) and (min-height: 501px) and (prefers-reduced-motion: no-preference), (min-width: 768px) and (max-width: 1023px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     SceneSetup.applyBaseScale(refs);
     const entrance = IntroEntrance.play(refs);
     const stopAmbient = AmbientMotion.start(refs);
@@ -579,7 +584,7 @@ function initPortfolio() {
   });
 
   // Celular (<= 767px) — parallax reduzido e sem pin prolongado
-  mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference), (max-height: 500px) and (pointer: coarse) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
     SceneSetup.applyBaseScale(refs);
     const entrance = IntroEntrance.play(refs);
     const stopAmbient = AmbientMotion.start(refs);
