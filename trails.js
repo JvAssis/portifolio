@@ -16,9 +16,6 @@
   const letters = document.createElement('canvas'); // letras, redesenhadas bem menos vezes
   const lctx = letters.getContext('2d');
   box.append(svg, letters, canvas);
-  const root = document.documentElement;
-  const LEVE = root.classList.contains('leve');
-  const touch = matchMedia('(pointer: coarse)').matches;
   // cada letra é desenhada uma vez e depois só copiada
   const glyphs = new Map();
   const glyph = (ch, dpr) => {
@@ -33,13 +30,9 @@
     }
     return g;
   };
-  // não desenha enquanto a página rola (telas de toque) nem com o Contato por cima
-  let busy = 0, lastText = 0, drawnTop = -1;
-  if (touch || LEVE) addEventListener('scroll', () => { busy = performance.now() + 150; }, { passive: true });
-  const covered = () => main.closest('.contato-aberto') || document.querySelector('.contact-sheet.open');
   main.appendChild(box);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pulses = [], texts = [], height = 0;
+  let pulses = [], texts = [], height = 0, x0 = 0;
 
   // pontos prontos a cada 6px, para não consultar o SVG durante a animação
   const sample = (path) => {
@@ -136,6 +129,8 @@
       if (hasText) texts.push({ line, start: (8 + (i * 13) % 45) / 100, text: `${words[i % 6]}      ${words[(i + 3) % 6]}` });
     }
 
+    x0 = Math.max(0, Math.floor(Math.min(...[...svg.querySelectorAll('.base')].map((p) => p.getBBox().x)) - 16));
+
     // partículas espalhadas em volta do feixe
     const spine = svg.querySelector('.halo');
     const len = spine.getTotalLength();
@@ -155,28 +150,30 @@
   function frame(now) {
     raf = 0;
     if (!still) play();
-    if (!still && (now < busy || covered())) return;
-    if (!still && now - last < (LEVE ? 50 : 32)) return; // pulsos: 30 quadros por segundo (20 no modo leve)
+    if (!still && document.querySelector('.contact-sheet.open')) return; // painel de contato cobre as linhas
+    if (!still && now - last < 32) return; // pulsos: 30 quadros por segundo
     last = now;
-    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 768 ? 1.25 : 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 768 ? 1 : 1.5);
     // a barra do navegador muda innerHeight; o canvas só cresce, não é recriado a cada vez
     tall = Math.max(tall, innerHeight);
     const W = main.offsetWidth, H = Math.min(height, tall + 300);
     const seen = -main.getBoundingClientRect().top;
     if (!height || seen > height) return;
-    const top = Math.max(0, Math.min(seen - 150, height - H));
-    const key = `${W}x${H}x${dpr}`;
+    // a área desenhada só muda em degraus de 200px (a folga de 300px cobre o intervalo)
+    const top = Math.max(0, Math.min(Math.floor((seen - 100) / 200) * 200, height - H));
+    const CW = W - x0;
+    const key = `${CW}x${H}x${dpr}x${x0}`;
     if (key !== size) {
       size = key;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+      canvas.width = CW * dpr; canvas.height = H * dpr;
+      canvas.style.width = `${CW}px`; canvas.style.left = `${x0}px`; canvas.style.height = `${H}px`;
       letters.width = canvas.width; letters.height = canvas.height;
-      letters.style.width = `${W}px`; letters.style.height = `${H}px`;
+      letters.style.width = `${CW}px`; letters.style.left = `${x0}px`; letters.style.height = `${H}px`;
       drawnTop = -1;
     }
     canvas.style.top = `${top}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, -top * dpr);
-    ctx.clearRect(0, top, W, H);
+    ctx.setTransform(dpr, 0, 0, dpr, -x0 * dpr, -top * dpr);
+    ctx.clearRect(x0, top, CW, H);
     const visible = (y) => y > top - 20 && y < top + H + 20;
     const t = still ? 0 : now / 1000;
 
@@ -193,8 +190,8 @@
       ctx.strokeStyle = '#f3f3f6'; ctx.lineWidth = 2; ctx.stroke();
     });
 
-    // letras passando: ~12 quadros por segundo (8 no modo leve), ou na hora se a área mudou
-    if (top === drawnTop && now - lastText < (LEVE ? 125 : 80)) return;
+    // letras passando: ~12 quadros por segundo, ou na hora se a área mudou
+    if (top === drawnTop && now - lastText < 80) return;
     lastText = now; drawnTop = top;
     letters.style.top = `${top}px`;
     lctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -209,7 +206,7 @@
         const [x, y, dx, dy] = line.at(s);
         if (text[c] === ' ' || !visible(y)) continue;
         const a = Math.atan2(dy, dx), cos = Math.cos(a), sin = Math.sin(a);
-        lctx.setTransform(cos, sin, -sin, cos, x * dpr, (y - top) * dpr);
+        lctx.setTransform(cos, sin, -sin, cos, (x - x0) * dpr, (y - top) * dpr);
         lctx.drawImage(glyph(text[c], dpr), -4 * dpr, -14 * dpr);
       }
     });

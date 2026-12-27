@@ -9,7 +9,6 @@
      6. AboutAndProjects — Notebook, cachoeira de código e carrossel
    ===================================================================== */
 
-const LEVE = document.documentElement.classList.contains('leve');
 // celular em pé ou deitado
 const CELULAR = '(max-width: 767px), (max-height: 500px) and (pointer: coarse) and (max-width: 1023px)';
 
@@ -160,7 +159,6 @@ const IntroEntrance = {
    ===================================================================== */
 const AmbientMotion = {
   start(refs) {
-    if (LEVE) return () => {};
     const tweens = [];
     const bgInner = refs.bg?.querySelector('.scene-layer-ambient');
     const personInner = refs.person?.querySelector('.scene-layer-ambient');
@@ -540,7 +538,7 @@ function initPortfolio() {
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.clearScrollMemory('manual'); // o ScrollTrigger também guarda a posição
-  if (!LEVE) AutoAdvance.init();
+  AutoAdvance.init();
 
   const mm = gsap.matchMedia();
 

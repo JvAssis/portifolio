@@ -5,20 +5,13 @@
   <script>
     // não deixa o navegador restaurar a posição antiga da rolagem
     history.scrollRestoration = 'manual';
-    // modo leve para aparelhos fracos (teste com ?leve=1 ou ?leve=0)
-    (() => {
-      const q = new URLSearchParams(location.search).get('leve');
-      const apple = /iP(hone|ad|od)/.test(navigator.userAgent);
-      const fraco = (navigator.deviceMemory || 8) <= 4 || (!apple && (navigator.hardwareConcurrency || 8) <= 4);
-      if (q === '1' || (q !== '0' && fraco)) document.documentElement.classList.add('leve');
-    })();
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) {
       history.replaceState(null, '', location.pathname + location.search); // tira o #secao
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>João Vitor — Web Designer &amp; Developer</title>
-  <meta name="description" content="Criação de sites e experiências digitais sob medida para marcas e negócios.">
+  <title>João Vitor | Criação de Sites e Páginas para Empresas</title>
+  <meta name="description" content="Criação de sites e páginas personalizadas para apresentar seu negócio, valorizar sua marca e atrair a atenção de novos clientes.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +69,7 @@
           <div class="scene-layer-ambient">
             <picture><source media="(max-width: 767px) and (max-resolution: 2.25dppx), (orientation: landscape) and (max-height: 500px) and (max-resolution: 2.25dppx)" srcset="assets/person_mobile.webp"><img
               src="assets/person_optmized.webp"
-              alt="João Vitor sentado em seu ambiente de trabalho"
+              alt="João Vitor em seu ambiente de trabalho, desenvolvendo projetos digitais."
               width="1980"
               height="1114"
               decoding="async"
@@ -117,10 +110,10 @@
 
       <!-- Conteúdo textual sobreposto com leitura limpa -->
       <div class="intro-copy">
-        <h1>Ideias que ganham<br><em>forma na web.</em></h1>
-        <p>Crio sites e experiências digitais que aproximam marcas das pessoas com profundidade, clareza e desempenho.</p>
+        <h1>Seu negócio<br>merece <em>ser visto.</em></h1>
+        <p>Crio páginas que valorizam sua marca, apresentam o que você oferece e despertam o interesse de quem ainda não conhece seu negócio.</p>
         <div class="intro-actions">
-          <a class="contact-button" href="#contato">Entre em contato <span aria-hidden="true">↗</span></a>
+          <a class="contact-button" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -142,34 +135,30 @@
       <div class="about-grid">
         <!-- Coluna esquerda: texto sobre João e forma de trabalhar -->
         <div class="about-copy">
-          <h2>Do conceito<br>à <em>experiência.</em></h2>
-          <p class="about-lead">
-            Transformo ideias em experiências digitais funcionais, bonitas e pensadas sob medida para cada negócio.
-          </p>
-          <p class="about-body">
-            Cada projeto começa entendendo o que a marca precisa comunicar. Da estrutura visual à animação final, o foco é entregar um site rápido, claro e memorável em qualquer tela.
-          </p>
+          <h2>Mais do que estar na internet, é <em>fazer a diferença nela.</em></h2>
+          <p class="about-lead">Uma boa página pode transformar a maneira como as pessoas enxergam seu negócio. É uma oportunidade de apresentar sua marca com personalidade, valorizar o que você oferece e transmitir confiança desde o primeiro contato.</p>
+          <p class="about-body">Meu trabalho é entender o que torna cada negócio especial e transformar isso em uma apresentação digital própria. Um espaço onde seus clientes possam conhecer sua empresa, explorar seus produtos ou serviços e encontrar facilmente informações importantes, tudo com uma identidade visual pensada para causar uma boa impressão.</p>
 
           <ul class="about-pillars">
             <li>
               <span>01</span>
               <div>
-                <strong>Identidade visual própria</strong>
-                <p>Layouts pensados para destacar a personalidade de cada marca.</p>
+                <strong>Sua marca, com identidade própria</strong>
+                <p>Uma apresentação que valoriza a personalidade do seu negócio e ajuda a criar uma imagem marcante na internet.</p>
               </div>
             </li>
             <li>
               <span>02</span>
               <div>
-                <strong>Movimento com propósito</strong>
-                <p>Animações fluidas que conduzem a leitura sem pesar no desempenho.</p>
+                <strong>Tudo em um só lugar</strong>
+                <p>Apresente produtos, serviços, fotos, localização, formas de contato e outras informações importantes em um espaço organizado e fácil de acessar.</p>
               </div>
             </li>
             <li>
               <span>03</span>
               <div>
-                <strong>Experiência responsiva</strong>
-                <p>Estrutura otimizada para desktop, tablet e celular.</p>
+                <strong>Uma experiência que transmite confiança</strong>
+                <p>Uma página bem construída facilita a vida de quem procura sua empresa e transmite mais cuidado, profissionalismo e credibilidade.</p>
               </div>
             </li>
           </ul>
@@ -180,7 +169,7 @@
           <div class="laptop-stage">
             <div class="laptop-halo" aria-hidden="true"></div>
             <div class="laptop-rig">
-              <img class="laptop-photo" src="assets/notebook.webp" width="1200" height="983" alt="Notebook exibindo um site" loading="lazy" decoding="async">
+              <img class="laptop-photo" src="assets/notebook.webp" width="1200" height="983" alt="Notebook exibindo uma página de apresentação de uma empresa." loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -195,15 +184,16 @@
       <div class="projects-head">
         <h2>Feito para <em>ser visto.</em></h2>
       </div>
+      <p class="projects-lead">Cada negócio tem algo especial para mostrar. Estes são alguns projetos em que a apresentação, a identidade e a experiência foram pensadas para valorizar cada marca.</p>
       <div class="work">
         <div class="work-text" aria-live="polite">
           <div class="work-item">
             <div class="work-title">
               <span class="card-logo">GP<img src="assets/projetos/gallo-porto-seguro-logo.png" alt="" onerror="this.remove()"></span>
-              <h3>Gallo Porto Seguro</h3>
+              <div class="work-name"><h3>Gallo Porto Seguro</h3><small>Site institucional</small></div>
             </div>
-            <p>Uma presença digital que valoriza identidade, gastronomia e experiência.</p>
-            <p class="work-more" hidden>Descreva aqui o desafio do Gallo Porto Seguro, como o site foi construído e o que ele resolve.</p>
+            <p>Uma apresentação digital que valoriza a identidade, a história, a gastronomia e as experiências de cada unidade.</p>
+            <p class="work-more" hidden>O projeto busca reunir a identidade e a história do Gallo em um só lugar, apresentando suas unidades, gastronomia e diferenciais. Uma forma de aproximar a marca de quem deseja conhecer seus espaços e experiências.</p>
             <div class="work-actions">
               <a class="contact-button" href="#contato">Ver projeto <span aria-hidden="true">↗</span></a>
               <button type="button" class="contact-button secondary more-button">Conhecer mais</button>
@@ -212,10 +202,10 @@
           <div class="work-item">
             <div class="work-title">
               <span class="card-logo">CD<img src="assets/projetos/casa-dende-logo.png" alt="" onerror="this.remove()"></span>
-              <h3>Casa Dendê</h3>
+              <div class="work-name"><h3>Casa Dendê</h3><small>Site para buffet</small></div>
             </div>
-            <p>Um site pensado para apresentar a marca com identidade e clareza.</p>
-            <p class="work-more" hidden>Descreva aqui o desafio da Casa Dendê, como o site foi construído e o que ele resolve.</p>
+            <p>Uma vitrine digital para apresentar o serviço de buffet, destacar sua especialidade, gastronomia e tudo o que torna sua proposta especial.</p>
+            <p class="work-more" hidden>O projeto foi pensado para organizar as principais informações da empresa, apresentar visualmente seus serviços, sua culinária e o espaço onde acontecem os eventos. Uma apresentação visualmente atraente, criada para despertar o interesse dos visitantes e incentivá-los a entrar em contato.</p>
             <div class="work-actions">
               <a class="contact-button" href="#contato">Ver projeto <span aria-hidden="true">↗</span></a>
               <button type="button" class="contact-button secondary more-button">Conhecer mais</button>
@@ -224,10 +214,10 @@
           <div class="work-item">
             <div class="work-title">
               <span class="card-logo">GE<img src="assets/projetos/gallo-esquina-logo.png" alt="" onerror="this.remove()"></span>
-              <h3>Gallo Esquina</h3>
+              <div class="work-name"><h3>Gallo Esquina</h3><small>Página de apresentação</small></div>
             </div>
-            <p>Uma página visual e direta para aproximar clientes da marca.</p>
-            <p class="work-more" hidden>Descreva aqui o desafio do Gallo Esquina, como o site foi construído e o que ele resolve.</p>
+            <p>Uma página que destaca a personalidade do espaço e convida o público a conhecer a unidade.</p>
+            <p class="work-more" hidden>Uma apresentação visual marcante que valoriza a identidade do Gallo Esquina e destaca tudo o que o espaço tem a oferecer. O objetivo é despertar o interesse do visitante e facilitar sua aproximação com a marca.</p>
             <div class="work-actions">
               <a class="contact-button" href="#contato">Ver projeto <span aria-hidden="true">↗</span></a>
               <button type="button" class="contact-button secondary more-button">Conhecer mais</button>
@@ -250,6 +240,9 @@
         <button class="arrow next" type="button" aria-label="Próximo projeto">→</button>
         </div>
       </div>
+      <div class="intro-bottom-line projects-hint">
+        <span class="intro-scroll-hint">ROLE PARA EXPLORAR <b aria-hidden="true">↓</b></span>
+      </div>
     </section>
 
     </div>
@@ -258,15 +251,16 @@
          SEÇÃO 4 — CONTATO
     ================================================================== -->
     <section class="contact" id="contato">
-      <h2>Vamos criar algo<br><em>que faça sentido?</em></h2>
-      <p>Tem uma ideia ou precisa apresentar melhor seu negócio na internet? Vamos conversar.</p>
+      <h2>Seu negócio também pode ter uma <em>presença marcante.</em></h2>
+      <p>Seja para apresentar sua empresa, destacar seus produtos ou mostrar tudo o que seu espaço tem a oferecer, podemos criar uma página pensada para valorizar seu negócio e aproximá-lo de novos clientes.</p>
+      <p>Conte um pouco sobre sua ideia. Vamos conversar sobre a melhor forma de apresentá-la.</p>
       <a class="contact-button" href="https://wa.me/" target="_blank" rel="noreferrer">
-        Fale comigo pelo WhatsApp <span aria-hidden="true">↗</span>
+        Vamos conversar pelo WhatsApp <span aria-hidden="true">↗</span>
       </a>
       <div class="contact-orbit" aria-hidden="true"></div>
       <footer>
         <span>© 2026 JOÃO VITOR</span>
-        <span>DESENVOLVIMENTO WEB INDEPENDENTE</span>
+        <span>CRIAÇÃO DE SITES E PÁGINAS PARA NEGÓCIOS</span>
         <a href="#inicio">VOLTAR AO TOPO ↑</a>
       </footer>
     </section>

@@ -1203,11 +1203,15 @@ html:has(.modal[open]) { overflow: hidden; }
   .topbar, .topbar.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(40,37,52,.92); }
   .deck-card { box-shadow: 0 10px 22px rgba(0,0,0,.5); }
 }
-/* modo leve */
-.leve .contato-aberto .projects-head, .leve .contato-aberto .work { filter: none; opacity: .3; }
-.leve .sheet-shade { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8,8,12,.78); }
-.leve .topbar, .leve .topbar.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(40,37,52,.92); }
-.leve .deck-card { box-shadow: 0 10px 22px rgba(0,0,0,.5); }
-.leve .scene-layer, .leve .scene-layer-ambient, .leve .scene-light, .leve .intro-copy, .leve .laptop-rig { will-change: auto; }
-.leve .laptop-halo { filter: none; }
-.leve .intro-scroll-hint b { animation: none; }
+/* "role para explorar" no fim dos Projetos */
+.projects { padding-bottom: 92px; }
+.contato-aberto .projects-hint { opacity: .3; }
+@media (orientation: landscape) and (max-height: 500px) { .projects { padding-bottom: 72px; } }
+
+/* textos novos */
+.projects-lead { position: relative; z-index: 6; max-width: 560px; margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.65; text-shadow: 0 0 8px #0b0c11; }
+.contato-aberto .projects-lead { opacity: .3; }
+.work-name { min-width: 0; }
+.work-name small { display: block; margin-top: 6px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); }
+@media (min-width: 1024px) { .contact h2 { grid-row: span 3; } }
+.contact > p + p { margin-top: 8px; }
