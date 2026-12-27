@@ -1213,15 +1213,9 @@ footer a {
 .laptop-photo { display: block; width: 100%; height: auto; }
 main { position: relative; }
 .trails { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: 5; overflow: hidden; }
+.trails svg, .trails canvas { position: absolute; top: 0; left: 0; width: 100%; display: block; }
 .trails path { fill: none; stroke-linecap: round; }
 .trails .halo { stroke: #9b84e9; }
-.trails .glow, .trails .core { stroke-dasharray: 45 955; animation: pulse 3s linear infinite; }
-.trails .glow { stroke: #9b84e9; stroke-width: 9; opacity: .28; }
-.trails .core { stroke: #f3f3f6; stroke-width: 2; }
-.trails text { fill: #c2b6ea; font: 8px monospace; opacity: .5; }
-@keyframes pulse { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .trails .glow, .trails .core { display: none; } }
-
 /* cards na frente das linhas */
 .projects { z-index: auto; }
 
@@ -1337,3 +1331,8 @@ main { position: relative; }
 
 /* linhas de luz um pouco mais discretas */
 .trails { opacity: .8; }
+
+/* celular: o desfoque do header é recalculado a cada quadro da animação */
+@media (max-width: 767px) {
+  .topbar, .topbar.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(40, 37, 52, .92); }
+}
