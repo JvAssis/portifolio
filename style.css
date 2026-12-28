@@ -1213,5 +1213,17 @@ html:has(.modal[open]) { overflow: hidden; }
 .contato-aberto .projects-lead { opacity: .3; }
 .work-name { min-width: 0; }
 .work-name small { display: block; margin-top: 6px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); }
-@media (min-width: 1024px) { .contact h2 { grid-row: span 3; } }
+@media (min-width: 1024px) { .contact h2 { grid-row: span 2; } }
 .contact > p + p { margin-top: 8px; }
+
+/* ícones em SVG */
+.pillar-icon { display: block; width: 28px; height: 28px; object-fit: contain; }
+.arrow-icon { display: block; width: 18px; height: 18px; margin: auto; object-fit: contain; pointer-events: none; }
+
+/* ícones maiores; setas sem o botão em círculo (o ícone ocupa o espaço dele) */
+.about-pillars li { grid-template-columns: 56px 1fr; gap: 14px; }
+.pillar-icon { width: 56px; height: 56px; }
+.arrow, .arrow:hover, .deck-wrap .arrow, .deck-wrap .arrow:hover, .modal .arrow,
+.modal-shot .shot-prev, .modal-shot .shot-next { padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.modal-shot .shot-prev, .modal-shot .shot-next { width: 44px; height: 44px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
+.arrow-icon { width: 100%; height: 100%; }

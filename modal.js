@@ -8,23 +8,23 @@
   modal.className = 'modal';
   modal.setAttribute('aria-labelledby', 'modal-title');
   modal.innerHTML = `
-    <button type="button" class="arrow modal-prev" aria-label="Projeto anterior">←</button>
+    <button type="button" class="arrow modal-prev" aria-label="Projeto anterior"><img class="arrow-icon" src="assets/arrow-left.svg" alt="" aria-hidden="true" onerror="this.replaceWith('←')"></button>
     <div class="modal-panel">
-      <button type="button" class="modal-close" aria-label="Fechar">×</button>
+      <button type="button" class="modal-close" aria-label="Fechar" autofocus>×</button>
       <div class="modal-shot">
         <img alt="">
-        <button type="button" class="shot-prev" aria-label="Imagem anterior">‹</button>
-        <button type="button" class="shot-next" aria-label="Próxima imagem">›</button>
+        <button type="button" class="shot-prev" aria-label="Imagem anterior"><img class="arrow-icon" src="assets/arrow-left.svg" alt="" aria-hidden="true" onerror="this.replaceWith('‹')"></button>
+        <button type="button" class="shot-next" aria-label="Próxima imagem"><img class="arrow-icon" src="assets/arrow-right.svg" alt="" aria-hidden="true" onerror="this.replaceWith('›')"></button>
         <span class="shot-count"></span>
       </div>
       <i class="modal-line"></i>
       <h3 id="modal-title"></h3>
       <p></p>
     </div>
-    <button type="button" class="arrow modal-next" aria-label="Próximo projeto">→</button>`;
+    <button type="button" class="arrow modal-next" aria-label="Próximo projeto"><img class="arrow-icon" src="assets/arrow-right.svg" alt="" aria-hidden="true" onerror="this.replaceWith('→')"></button>`;
   document.body.appendChild(modal);
   const $ = (s) => modal.querySelector(s);
-  const img = $('img');
+  const img = $('.modal-shot > img'); // o print, não os ícones das setas
   const found = []; // prints já encontrados de cada projeto
   let project = 0, shot = 0, shots = [];
 

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
+  <defs>
+    <linearGradient id="carousel-fill-next" x1="4" y1="9" x2="54" y2="59" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#A78BFA" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+    </linearGradient>
+    <linearGradient id="carousel-stroke-next" x1="4" y1="9" x2="54" y2="59" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="60%" stop-color="#C4B5FD" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+  <!-- Camada traseira translúcida -->
+  <rect x="9" y="4" width="50" height="50" rx="14" fill="#FFFFFF" fill-opacity="0.015" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+  <!-- Bloco frontal em vidro fumê -->
+  <rect x="4" y="9" width="50" height="50" rx="14" fill="url(#carousel-fill-next)" stroke="url(#carousel-stroke-next)" stroke-width="1.15" />
+  <!-- Seta direita -->
+  <path d="M26 28L32 34L26 40" stroke="#EDE9FE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

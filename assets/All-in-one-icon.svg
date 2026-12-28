@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+  <defs>
+    <linearGradient id="glass-fill-2" x1="6" y1="8" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.13" />
+      <stop offset="55%" stop-color="#A78BFA" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+    </linearGradient>
+    <linearGradient id="glass-stroke-2" x1="6" y1="8" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="65%" stop-color="#C4B5FD" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+  <rect x="15" y="6" width="31" height="25" rx="5" fill="#FFFFFF" fill-opacity="0.02" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+  <rect x="5" y="13" width="36" height="31" rx="6" fill="url(#glass-fill-2)" stroke="url(#glass-stroke-2)" stroke-width="1.15" />
+  <rect x="10" y="18" width="26" height="10" rx="2.5" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="0.95" />
+  <rect x="10" y="31" width="11.5" height="8" rx="2" fill="#C4B5FD" fill-opacity="0.12" stroke="#E9E5FF" stroke-opacity="0.35" stroke-width="0.9" />
+  <rect x="24.5" y="31.5" width="11.5" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.26" />
+  <rect x="24.5" y="35" width="9" height="1.8" rx="0.9" fill="#FFFFFF" fill-opacity="0.16" />
+  <rect x="24.5" y="38.2" width="6.5" height="1.5" rx="0.75" fill="#FFFFFF" fill-opacity="0.11" />
+</svg>
